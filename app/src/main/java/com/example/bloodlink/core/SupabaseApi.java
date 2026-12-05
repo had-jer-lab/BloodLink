@@ -1,0 +1,84 @@
+package com.example.bloodlink.core;
+
+import com.example.bloodlink.core.models.*;
+
+import java.util.List;
+import java.util.Map;
+
+import okhttp3.RequestBody;
+import retrofit2.Call;
+import retrofit2.http.*;
+
+/** Toutes les routes Supabase (REST). Les filtres s'ecrivent "eq.<valeur>". */
+public interface SupabaseApi {
+
+    // ---- Auth (utilise par AuthHelper ; reutilisable par le collegue du login)
+    @POST("auth/v1/token?grant_type=password")
+    Call<LoginResponse> login(@Body Map<String, Object> body);   // {email, password}
+
+    @POST("auth/v1/signup")
+    Call<LoginResponse> signUp(@Body Map<String, Object> body);  // {email, password, data:{...}}
+
+    // ---- Profil
+    @GET("rest/v1/profiles?select=*")
+    Call<List<Profile>> getProfile(@Query("id") String idEq);
+
+    @PATCH("rest/v1/profiles")
+    Call<Void> updateProfile(@Query("id") String idEq, @Body Map<String, Object> body);
+
+    // ---- Mes demandes
+    @GET("rest/v1/requests?select=*&order=created_at.desc")
+    Call<List<RequestItem>> getMyRequests(@Query("user_id") String userIdEq);
+
+    @PATCH("rest/v1/requests")
+    Call<Void> updateRequest(@Query("id") String idEq, @Body Map<String, Object> body);
+
+    @DELETE("rest/v1/requests")
+    Call<Void> deleteRequest(@Query("id") String idEq);
+
+    // ---- Historique
+    @GET("rest/v1/donations?select=*&order=donated_at.desc")
+    Call<List<Donation>> getMyDonations(@Query("donor_id") String donorIdEq);
+
+    // ---- Parametres
+    @GET("rest/v1/user_settings?select=*")
+    Call<List<UserSettings>> getSettings(@Query("user_id") String userIdEq);
+
+    @PATCH("rest/v1/user_settings")
+    Call<Void> updateSettings(@Query("user_id") String userIdEq, @Body Map<String, Object> body);
+
+    @POST("rest/v1/rpc/delete_my_account")
+    Call<Void> deleteAccount(@Body Map<String, Object> empty);
+
+    // ---- Support
+    @POST("rest/v1/support_messages")
+    Call<Void> sendSupport(@Body Map<String, Object> body);
+
+    // ---- Photo de profil (Storage)
+    @Headers("x-upsert: true")
+    @POST("storage/v1/object/avatars/{path}")
+    Call<Void> uploadAvatar(@Path(value = "path", encoded = true) String path, @Body RequestBody body);
+
+    // =====================================================================
+    // ROUTES POUR LES COLLEGUES (Accueil, Recherche, Publier, Notifications)
+    // Filtres a passer dans la Map : "blood_group" -> "eq.O+", "city" -> "eq.Tlemcen", "status" -> "eq.en_attente"
+    // Pas de filtre : passer new HashMap<>()
+    // =====================================================================
+    @POST("rest/v1/requests")
+    Call<Void> createRequest(@Body Map<String, Object> body);
+
+    @GET("rest/v1/requests?select=*&order=created_at.desc&limit=50")
+    Call<List<RequestItem>> getRequests(@QueryMap Map<String, String> filters);
+
+    @GET("rest/v1/profiles?select=id,first_name,last_name,phone,blood_group,city,avatar_url,is_available&is_available=eq.true&limit=100")
+    Call<List<Profile>> searchDonors(@QueryMap Map<String, String> filters);
+
+    @POST("rest/v1/request_responses")
+    Call<Void> respondToRequest(@Body Map<String, Object> body);   // {"request_id": "..."} (409 = deja repondu)
+
+    @GET("rest/v1/notifications?select=*&order=created_at.desc&limit=100")
+    Call<List<Notification>> getNotifications(@Query("user_id") String userIdEq);
+
+    @PATCH("rest/v1/notifications")
+    Call<Void> markNotificationRead(@Query("id") String idEq, @Body Map<String, Object> body);   // {"is_read": true}
+}

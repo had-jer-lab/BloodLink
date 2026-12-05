@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A MODIFIER : coordonnees de l'equipe BloodLink -->
+    <string name="bl_contact_phone">+213 555 00 00 00</string>
+    <string name="bl_contact_email">contact@bloodlink.dz</string>
+</resources>

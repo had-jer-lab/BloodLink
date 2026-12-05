@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bl_bg">
+    <include layout="@layout/bl_topbar"/>
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="20dp">
+
+            <LinearLayout android:id="@+id/rowInfoDon" style="@style/BL.Row" android:background="@drawable/bg_card"
+                android:paddingTop="16dp" android:paddingBottom="16dp" android:paddingStart="16dp" android:paddingEnd="16dp"
+                android:layout_marginBottom="8dp">
+                <ImageView style="@style/BL.RowIcon" android:src="@drawable/ic_info"/>
+                <TextView style="@style/BL.RowText" android:textSize="16sp" android:text="Informations sur le don"/>
+                <ImageView style="@style/BL.Chevron"/>
+            </LinearLayout>
+            <LinearLayout android:id="@+id/rowAbout" style="@style/BL.Row" android:background="@drawable/bg_card"
+                android:paddingTop="16dp" android:paddingBottom="16dp" android:paddingStart="16dp" android:paddingEnd="16dp"
+                android:layout_marginBottom="8dp">
+                <ImageView style="@style/BL.RowIcon" android:src="@drawable/ic_help"/>
+                <TextView style="@style/BL.RowText" android:textSize="16sp" android:text="À propos de BloodLink"/>
+                <ImageView style="@style/BL.Chevron"/>
+            </LinearLayout>
+            <LinearLayout android:id="@+id/rowContact" style="@style/BL.Row" android:background="@drawable/bg_card"
+                android:paddingTop="16dp" android:paddingBottom="16dp" android:paddingStart="16dp" android:paddingEnd="16dp"
+                android:layout_marginBottom="8dp">
+                <ImageView style="@style/BL.RowIcon" android:src="@drawable/ic_mail"/>
+                <TextView style="@style/BL.RowText" android:textSize="16sp" android:text="Nous contacter"/>
+                <ImageView style="@style/BL.Chevron"/>
+            </LinearLayout>
+
+            <TextView style="@style/BL.Label" android:layout_marginTop="14dp" android:text="QUESTIONS FRÉQUENTES"/>
+            <LinearLayout android:id="@+id/faqBox" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="8dp"/>
+
+            <TextView style="@style/BL.Label" android:layout_marginTop="22dp" android:text="CONTACTER LE SUPPORT"/>
+            <EditText android:id="@+id/etSubject" style="@style/BL.Input" android:hint="Objet"/>
+            <EditText android:id="@+id/etMessage" style="@style/BL.Input"
+                android:layout_height="120dp" android:gravity="top" android:paddingTop="14dp"
+                android:inputType="textMultiLine|textCapSentences" android:maxLines="6" android:hint="Votre message"/>
+            <TextView android:id="@+id/btnSend" style="@style/BL.Button" android:layout_marginTop="14dp" android:text="Envoyer"/>
+            <TextView android:id="@+id/btnEmail" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:padding="16dp" android:gravity="center" android:text="ou écrire par e-mail"
+                android:textColor="@color/bl_red" android:textStyle="bold"/>
+
+            <TextView android:id="@+id/btnTerms" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:padding="14dp" android:text="Conditions d'utilisation" android:textColor="@color/bl_white"
+                android:background="?attr/selectableItemBackground"/>
+            <TextView android:id="@+id/btnPrivacy" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:padding="14dp" android:text="Politique de confidentialité" android:textColor="@color/bl_white"
+                android:background="?attr/selectableItemBackground"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:padding="14dp" android:gravity="center" android:text="BloodLink • Version 1.0"
+                android:textColor="@color/bl_gray" android:textSize="13sp"/>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
