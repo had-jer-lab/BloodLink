@@ -19,3 +19,8 @@ Thumbs.db
 
 # Local configuration
 secrets.properties
+
+local.properties
+.gradle/
+build/
+.idea/
