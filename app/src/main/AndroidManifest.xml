@@ -24,7 +24,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".requests.PublishRequestActivity"
+            android:exported="false" />
 
+        <activity
+            android:name=".requests.RequestPublishedActivity"
+            android:exported="false" />
         <activity android:name=".profile.EditProfileActivity" android:exported="false" />
         <activity android:name=".profile.MyRequestsActivity" android:exported="false" />
         <activity android:name=".profile.HistoryActivity" android:exported="false" />
