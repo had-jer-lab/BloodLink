@@ -24,6 +24,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".requests.PublishRequestActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".requests.RequestPublishedActivity"
+            android:exported="false" />
         <activity android:name=".auth.LoginActivity" android:exported="false" />
         <activity android:name=".auth.SignUpActivity" android:exported="false" />
         <activity android:name=".auth.ChangePasswordActivity" android:exported="false" />

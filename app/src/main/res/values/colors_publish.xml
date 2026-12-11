@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nouveau fichier : res/values/colors_publish.xml
+     Les noms commencent par "pub_" pour ne jamais entrer en conflit avec colors.xml de l'équipe. -->
+<resources>
+    <color name="pub_red">#C4161C</color>
+    <color name="pub_red_dark">#8F0E14</color>
+    <color name="pub_text">#2B1416</color>
+    <color name="pub_muted">#7D6164</color>
+    <color name="pub_line">#ECD9DA</color>
+    <color name="pub_bg_soft">#FDECEC</color>
+</resources>
