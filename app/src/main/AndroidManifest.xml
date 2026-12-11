@@ -17,7 +17,7 @@
 
         <!-- Ecran de depart pour tester MON module seule (a retirer a l'integration finale) -->
         <activity
-            android:name=".profile.ProfileActivity"
+            android:name=".auth.SplashActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -31,14 +31,25 @@
         <activity
             android:name=".requests.RequestPublishedActivity"
             android:exported="false" />
+        <activity android:name=".auth.LoginActivity" android:exported="false" />
+        <activity android:name=".auth.SignUpActivity" android:exported="false" />
+        <activity android:name=".auth.ChangePasswordActivity" android:exported="false" />
+        <activity android:name=".MainActivity" android:exported="false" />
+
+        <activity android:name=".profile.ProfileActivity" android:exported="false" />
         <activity android:name=".profile.EditProfileActivity" android:exported="false" />
         <activity android:name=".profile.MyRequestsActivity" android:exported="false" />
         <activity android:name=".profile.HistoryActivity" android:exported="false" />
         <activity android:name=".profile.SettingsActivity" android:exported="false" />
         <activity android:name=".profile.HelpSupportActivity" android:exported="false" />
-        <activity android:name=".profile.InfoDonActivity" android:exported="false" />
         <activity android:name=".profile.AboutActivity" android:exported="false" />
         <activity android:name=".profile.ContactActivity" android:exported="false" />
+        <activity android:name=".profile.InfoDonActivity" android:exported="false" />
+
+        <activity android:name=".search.SearchActivity" android:exported="false" />
+
+
+
 
     </application>
 </manifest>
