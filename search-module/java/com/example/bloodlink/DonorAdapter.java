@@ -1,4 +1,4 @@
-package com.example.blooddonation;
+package com.example.bloodlink;
 
 import android.content.Intent;
 import android.graphics.Color;

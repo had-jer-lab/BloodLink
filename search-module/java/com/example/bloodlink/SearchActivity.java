@@ -1,4 +1,4 @@
-package com.example.blooddonation;
+package com.example.bloodlink;
 
 import android.content.res.ColorStateList;
 import android.os.Bundle;
