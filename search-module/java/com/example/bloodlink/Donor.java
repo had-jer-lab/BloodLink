@@ -1,4 +1,4 @@
-package com.example.blooddonation;
+package com.example.bloodlink;
 
 public class Donor {
     public String id, name, bloodType, city, phone;

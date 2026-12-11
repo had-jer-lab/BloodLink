@@ -1,4 +1,4 @@
-package com.example.blooddonation;
+package com.example.bloodlink;
 
 import androidx.appcompat.app.AppCompatActivity;
 
