@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bl_bg">#231416</color>
+    <color name="bl_card">#2E1B1E</color>
+    <color name="bl_line">#3A2428</color>
+    <color name="bl_red">#E8454B</color>
+    <color name="bl_red_dark">#B71C21</color>
+    <color name="bl_white">#FFFFFF</color>
+    <color name="bl_gray">#B8A9AB</color>
+    <color name="bl_green">#5DD38A</color>
+</resources>

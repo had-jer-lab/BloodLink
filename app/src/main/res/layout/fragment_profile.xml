@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bl_bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Header rouge -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:background="@drawable/bg_header">
+            <ImageView
+                android:id="@+id/btnBack"
+                android:layout_width="48dp" android:layout_height="48dp"
+                android:layout_marginTop="28dp" android:layout_marginStart="12dp"
+                android:padding="12dp" android:src="@drawable/ic_back"
+                android:tint="@color/bl_white"
+                android:contentDescription="Retour"/>
+            <ImageView
+                android:id="@+id/btnClock"
+                android:layout_width="48dp" android:layout_height="48dp"
+                android:layout_gravity="end"
+                android:layout_marginTop="28dp" android:layout_marginEnd="12dp"
+                android:padding="12dp" android:src="@drawable/ic_history"
+                android:tint="@color/bl_white"
+                android:contentDescription="Historique"/>
+        </FrameLayout>
+
+        <!-- Avatar (chevauche le header) -->
+        <FrameLayout
+            android:layout_width="116dp" android:layout_height="116dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="-58dp">
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/avatarCard"
+                android:layout_width="108dp" android:layout_height="108dp"
+                android:layout_gravity="center"
+                app:cardCornerRadius="54dp" app:cardElevation="0dp"
+                app:cardBackgroundColor="#3A1E21"
+                app:strokeColor="@color/bl_bg" app:strokeWidth="4dp">
+                <ImageView android:id="@+id/ivAvatar"
+                    android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:scaleType="centerCrop"/>
+                <TextView android:id="@+id/tvInitials"
+                    android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:gravity="center" android:text="AS"
+                    android:textColor="@color/bl_red" android:textSize="38sp" android:textStyle="bold"/>
+            </com.google.android.material.card.MaterialCardView>
+            <ImageView
+                android:id="@+id/btnEditAvatar"
+                android:layout_width="34dp" android:layout_height="34dp"
+                android:layout_gravity="bottom|end"
+                android:background="@drawable/bg_edit_badge"
+                android:padding="8dp" android:src="@drawable/ic_edit"
+                android:tint="@color/bl_white"
+                android:contentDescription="Modifier la photo"/>
+        </FrameLayout>
+
+        <TextView android:id="@+id/tvName"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:gravity="center"
+            android:text="Nom Prénom" android:textColor="@color/bl_white"
+            android:textSize="26sp" android:textStyle="bold"/>
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:layout_marginBottom="22dp"
+            android:gravity="center" android:text="Donneur &amp; Demandeur"
+            android:textColor="@color/bl_gray" android:textSize="16sp"/>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/bl_line"/>
+
+        <!-- Groupe sanguin -->
+        <LinearLayout style="@style/BL.Row" android:background="@null">
+            <ImageView style="@style/BL.RowIcon" android:src="@drawable/ic_blood_drop"/>
+            <TextView style="@style/BL.RowText" android:text="Groupe sanguin"/>
+            <TextView android:id="@+id/tvBlood" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="—" android:textColor="@color/bl_white" android:textSize="20sp" android:textStyle="bold"/>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/bl_line"/>
+
+        <!-- Disponibilite -->
+        <LinearLayout style="@style/BL.Row" android:background="@null" android:paddingTop="12dp" android:paddingBottom="12dp">
+            <ImageView style="@style/BL.RowIcon" android:src="@drawable/ic_blood_drop_outline"/>
+            <TextView style="@style/BL.RowText" android:text="Disponibilité"/>
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/swAvail"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                app:thumbTint="@color/bl_white" app:trackTint="@color/bl_green"/>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/bl_line"/>
+
+        <LinearLayout android:id="@+id/rowEdit" style="@style/BL.Row">
+            <ImageView style="@style/BL.RowIcon" android:src="@drawable/ic_person"/>
+            <TextView style="@style/BL.RowText" android:text="Modifier mon profil"/>
+            <ImageView style="@style/BL.Chevron"/>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/bl_line"/>
+
+        <LinearLayout android:id="@+id/rowRequests" style="@style/BL.Row">
+            <ImageView style="@style/BL.RowIcon" android:src="@drawable/ic_list"/>
+            <TextView style="@style/BL.RowText" android:text="Mes demandes"/>
+            <ImageView style="@style/BL.Chevron"/>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/bl_line"/>
+
+        <LinearLayout android:id="@+id/rowHistory" style="@style/BL.Row">
+            <ImageView style="@style/BL.RowIcon" android:src="@drawable/ic_history"/>
+            <TextView style="@style/BL.RowText" android:text="Mon historique"/>
+            <ImageView style="@style/BL.Chevron"/>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/bl_line"/>
+
+        <LinearLayout android:id="@+id/rowSettings" style="@style/BL.Row">
+            <ImageView style="@style/BL.RowIcon" android:src="@drawable/ic_settings"/>
+            <TextView style="@style/BL.RowText" android:text="Paramètres"/>
+            <ImageView style="@style/BL.Chevron"/>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/bl_line"/>
+
+        <LinearLayout android:id="@+id/rowHelp" style="@style/BL.Row">
+            <ImageView style="@style/BL.RowIcon" android:src="@drawable/ic_help"/>
+            <TextView style="@style/BL.RowText" android:text="Aide &amp; Support"/>
+            <ImageView style="@style/BL.Chevron"/>
+        </LinearLayout>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/bl_line"/>
+
+        <LinearLayout android:id="@+id/rowLogout" style="@style/BL.Row">
+            <ImageView style="@style/BL.RowIcon" android:src="@drawable/ic_logout"/>
+            <TextView style="@style/BL.RowText" android:text="Déconnexion"/>
+            <ImageView style="@style/BL.Chevron"/>
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="24dp"/>
+    </LinearLayout>
+</ScrollView>

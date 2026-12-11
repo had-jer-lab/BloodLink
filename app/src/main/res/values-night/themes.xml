@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Base.Theme.BloodLink" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">@color/bl_bg</item>
+        <item name="android:navigationBarColor">@color/bl_bg</item>
+    </style>
+    <style name="Theme.BloodLink" parent="Base.Theme.BloodLink" />
+</resources>

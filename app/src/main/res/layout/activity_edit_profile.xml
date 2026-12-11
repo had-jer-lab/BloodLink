@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bl_bg">
+    <include layout="@layout/bl_topbar"/>
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="24dp">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/avatarCard"
+                android:layout_width="110dp" android:layout_height="110dp"
+                android:layout_gravity="center_horizontal"
+                app:cardCornerRadius="55dp" app:cardElevation="0dp" app:cardBackgroundColor="#3A1E21">
+                <ImageView android:id="@+id/ivAvatar"
+                    android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:scaleType="centerCrop"/>
+                <TextView android:id="@+id/tvInitials"
+                    android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:gravity="center" android:text="?" android:textColor="@color/bl_red"
+                    android:textSize="38sp" android:textStyle="bold"/>
+            </com.google.android.material.card.MaterialCardView>
+            <TextView android:id="@+id/btnChangePhoto"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal" android:layout_marginTop="10dp"
+                android:padding="8dp" android:text="Changer la photo"
+                android:textColor="@color/bl_red" android:textStyle="bold"/>
+
+            <TextView style="@style/BL.Label" android:text="Prénom"/>
+            <EditText android:id="@+id/etFirst" style="@style/BL.Input" android:hint="Prénom" android:inputType="textPersonName|textCapWords"/>
+            <TextView style="@style/BL.Label" android:text="Nom"/>
+            <EditText android:id="@+id/etLast" style="@style/BL.Input" android:hint="Nom" android:inputType="textPersonName|textCapWords"/>
+            <TextView style="@style/BL.Label" android:text="Téléphone"/>
+            <EditText android:id="@+id/etPhone" style="@style/BL.Input" android:hint="05 55 00 00 00" android:inputType="phone"/>
+            <TextView style="@style/BL.Label" android:text="Ville / Lieu"/>
+            <EditText android:id="@+id/etCity" style="@style/BL.Input" android:hint="Tlemcen" android:inputType="textCapWords"/>
+            <TextView style="@style/BL.Label" android:text="Groupe sanguin"/>
+            <Spinner android:id="@+id/spBlood" android:layout_width="match_parent" android:layout_height="52dp"
+                android:layout_marginTop="6dp" android:background="@drawable/bg_input" android:paddingStart="8dp"/>
+
+            <TextView android:id="@+id/btnSave" style="@style/BL.Button"
+                android:layout_marginTop="28dp" android:text="Enregistrer"/>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
