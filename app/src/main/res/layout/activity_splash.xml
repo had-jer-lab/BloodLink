@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bl_bg">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="center" android:gravity="center_horizontal" android:orientation="vertical">
+        <ImageView android:layout_width="120dp" android:layout_height="144dp"
+            android:src="@drawable/auth_logo" android:importantForAccessibility="no"/>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:orientation="horizontal">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Blood" android:textColor="@color/bl_white" android:textSize="40sp" android:textStyle="bold"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Link" android:textColor="@color/bl_red" android:textSize="40sp" android:textStyle="bold"/>
+        </LinearLayout>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:text="Donner • Connecter • Sauver"
+            android:textColor="@color/bl_red" android:textStyle="bold|italic"/>
+    </LinearLayout>
+</FrameLayout>

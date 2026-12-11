@@ -108,7 +108,7 @@ public class ProfileFragment extends Fragment {
                 .setPositiveButton("Se déconnecter", (d, w) -> {
                     SessionManager.clear(requireContext());
                     // >>> REMPLACER par l'Activity de connexion de ton collegue :
-                    Intent i = new Intent(requireContext(), com.example.bloodlink.profile.ProfileActivity.class);
+                    Intent i = new Intent(requireContext(), com.example.bloodlink.auth.LoginActivity.class);
                     i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(i);
                 }).show();

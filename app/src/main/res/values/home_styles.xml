@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- pastille discrète derrière l'onglet actif de la barre du bas -->
+    <style name="HomeNavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/bl_line</item>
+    </style>
+</resources>
