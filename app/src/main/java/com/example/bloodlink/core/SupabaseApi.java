@@ -86,4 +86,8 @@ public interface SupabaseApi {
     @PATCH("rest/v1/notifications")
     Call<Void> markAllNotificationsRead(@Query("user_id") String userIdEq, @Query("is_read") String isReadEq,
                                         @Body Map<String, Object> body);
+
+    // Donneurs interesses par MA demande (fonction SQL interested_donors) : corps {"p_request_id": "<uuid>"}
+    @POST("rest/v1/rpc/interested_donors")
+    Call<List<InterestedDonor>> interestedDonors(@Body Map<String, Object> body);
 }

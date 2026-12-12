@@ -22,6 +22,7 @@ import com.example.bloodlink.core.SupabaseClient;
 import com.example.bloodlink.core.models.Profile;
 import com.example.bloodlink.core.models.RequestItem;
 import com.example.bloodlink.profile.RequestAdapter;
+import com.example.bloodlink.requests.RequestActions;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -48,7 +49,7 @@ public class HomeFragment extends Fragment {
         RecyclerView rv = v.findViewById(R.id.rvRequests);
         rv.setLayoutManager(new LinearLayoutManager(requireContext()));
         rv.setNestedScrollingEnabled(false);
-        adapter = new RequestAdapter(items, r -> goTo(R.id.nav_search));   // le detail d'une demande : a la charge du collegue
+        adapter = new RequestAdapter(items, r -> RequestActions.show(requireContext(), r, this::loadRequests));
         rv.setAdapter(adapter);
 
         v.findViewById(R.id.btnBell).setOnClickListener(x -> goTo(R.id.nav_notifications));

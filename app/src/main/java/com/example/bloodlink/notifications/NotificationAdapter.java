@@ -60,12 +60,11 @@ public class NotificationAdapter extends RecyclerView.Adapter<NotificationAdapte
 
     @Override public int getItemCount() { return items.size(); }
 
-    /** Types ecrits par les triggers SQL (voir supabase/notifications.sql). */
+    /** Types autorises par la table notifications : demande / interesse / info / merci. */
     static int iconFor(String type) {
-        if ("new_request".equals(type)) return R.drawable.ic_blood_drop;
-        if ("request_published".equals(type)) return R.drawable.ic_list;
-        if ("donor_response".equals(type)) return R.drawable.ic_person;
-        if ("request_status".equals(type)) return R.drawable.ic_info;
+        if ("demande".equals(type)) return R.drawable.ic_blood_drop;
+        if ("interesse".equals(type)) return R.drawable.ic_person;
+        if ("info".equals(type)) return R.drawable.ic_info;
         return R.drawable.ic_bell;
     }
 }
