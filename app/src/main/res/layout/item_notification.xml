@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:gravity="top"
+    android:background="@drawable/bg_card" android:padding="16dp"
+    android:layout_marginBottom="10dp"
+    android:clickable="true" android:focusable="true"
+    android:foreground="?attr/selectableItemBackground">
+    <ImageView android:id="@+id/ivIcon" android:layout_width="28dp" android:layout_height="28dp"
+        android:src="@drawable/ic_bell" android:tint="@color/bl_red"
+        android:importantForAccessibility="no"/>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="14dp">
+        <TextView android:id="@+id/tvTitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="@color/bl_text" android:textSize="16sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/tvBody" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="2dp" android:textColor="@color/bl_gray" android:textSize="14sp"/>
+        <TextView android:id="@+id/tvTime" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:textColor="@color/bl_gray" android:textSize="12sp"/>
+    </LinearLayout>
+    <View android:id="@+id/vDot" android:layout_width="10dp" android:layout_height="10dp"
+        android:layout_marginStart="8dp" android:layout_marginTop="6dp"
+        android:background="@drawable/bg_circle"/>
+</LinearLayout>

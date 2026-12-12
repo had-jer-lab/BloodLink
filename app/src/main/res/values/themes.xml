@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Base.Theme.BloodLink" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightStatusBar">true</item>
         <item name="android:statusBarColor">@color/bl_bg</item>
         <item name="android:navigationBarColor">@color/bl_bg</item>
+        <!-- widgets Material alignes sur la palette BloodLink (clair/sombre via bl_*) -->
+        <item name="colorPrimary">@color/bl_red</item>
+        <item name="colorOnPrimary">@color/bl_white</item>
+        <item name="colorSurface">@color/bl_card</item>
+        <item name="colorOnSurface">@color/bl_text</item>
+        <item name="colorOnSurfaceVariant">@color/bl_gray</item>
+        <item name="colorOutline">@color/bl_line</item>
+        <item name="android:colorBackground">@color/bl_bg</item>
     </style>
     <style name="Theme.BloodLink" parent="Base.Theme.BloodLink" />
 </resources>

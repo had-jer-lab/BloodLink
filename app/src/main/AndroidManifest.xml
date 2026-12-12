@@ -3,8 +3,10 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
+        android:name=".BloodLinkApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -24,18 +26,22 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".requests.PublishRequestActivity"
-            android:exported="false" />
 
-        <activity
-            android:name=".requests.RequestPublishedActivity"
-            android:exported="false" />
+        <!-- Auth -->
         <activity android:name=".auth.LoginActivity" android:exported="false" />
         <activity android:name=".auth.SignUpActivity" android:exported="false" />
         <activity android:name=".auth.ChangePasswordActivity" android:exported="false" />
-        <activity android:name=".MainActivity" android:exported="false" />
+        <activity android:name=".MainActivity" android:exported="false" android:launchMode="singleTop" />
 
+        <!-- Requests (Asma) -->
+        <activity
+            android:name=".requests.PublishRequestActivity"
+            android:exported="false" />
+        <activity
+            android:name=".requests.RequestPublishedActivity"
+            android:exported="false" />
+
+        <!-- Profile -->
         <activity android:name=".profile.ProfileActivity" android:exported="false" />
         <activity android:name=".profile.EditProfileActivity" android:exported="false" />
         <activity android:name=".profile.MyRequestsActivity" android:exported="false" />
@@ -46,6 +52,7 @@
         <activity android:name=".profile.ContactActivity" android:exported="false" />
         <activity android:name=".profile.InfoDonActivity" android:exported="false" />
 
+        <!-- Search -->
         <activity android:name=".search.SearchActivity" android:exported="false" />
 
 

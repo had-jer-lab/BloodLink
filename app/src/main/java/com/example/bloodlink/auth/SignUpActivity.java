@@ -65,12 +65,12 @@ public class SignUpActivity extends AppCompatActivity {
         ArrayAdapter<String> ad = new ArrayAdapter<String>(this, R.layout.item_spinner, GROUPS) {
             @Override public View getView(int pos, View v, ViewGroup p) {
                 TextView t = (TextView) super.getView(pos, v, p);
-                t.setTextColor(ContextCompat.getColor(getContext(), pos == 0 ? R.color.bl_gray : R.color.bl_white));
+                t.setTextColor(ContextCompat.getColor(getContext(), pos == 0 ? R.color.bl_gray : R.color.bl_text));
                 return t;
             }
             @Override public View getDropDownView(int pos, View v, ViewGroup p) {
                 TextView t = (TextView) super.getDropDownView(pos, v, p);
-                t.setTextColor(ContextCompat.getColor(getContext(), pos == 0 ? R.color.bl_gray : R.color.bl_white));
+                t.setTextColor(ContextCompat.getColor(getContext(), pos == 0 ? R.color.bl_gray : R.color.bl_text));
                 return t;
             }
             @Override public boolean isEnabled(int pos) { return pos != 0; }

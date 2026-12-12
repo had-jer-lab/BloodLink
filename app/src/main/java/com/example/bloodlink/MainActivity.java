@@ -1,4 +1,7 @@
 package com.example.bloodlink;
+import android.content.Intent;
+import com.example.bloodlink.search.SearchActivity;
+import com.example.bloodlink.requests.PublishRequestActivity;
 
 import android.os.Bundle;
 
@@ -14,6 +17,12 @@ import com.example.bloodlink.core.SessionManager;
 import com.example.bloodlink.home.HomeFragment;
 import com.example.bloodlink.home.PlaceholderFragment;
 import com.example.bloodlink.profile.ProfileFragment;
+import com.example.bloodlink.notifications.NotificationsFragment;
+import com.example.bloodlink.core.ApiCallback;
+import com.example.bloodlink.core.SupabaseClient;
+import com.example.bloodlink.core.models.Notification;
+import com.google.android.material.badge.BadgeDrawable;
+import java.util.List;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 /**
@@ -44,13 +53,28 @@ public class MainActivity extends AppCompatActivity {
         });
 
         nav = findViewById(R.id.bottomNav);
+        nav = findViewById(R.id.bottomNav);
         nav.setOnItemSelectedListener(item -> {
+            int id = item.getItemId();
+
+            if (id == R.id.nav_search) {
+                startActivity(new Intent(this, SearchActivity.class));
+                return false;
+            }
+            if (id == R.id.nav_publish) {
+                startActivity(new Intent(this, PublishRequestActivity.class));
+                return false;
+            }
+
             getSupportFragmentManager().beginTransaction()
-                    .replace(R.id.container, fragmentFor(item.getItemId()))
+                    .replace(R.id.container, fragmentFor(id))
                     .commit();
             return true;
         });
-        if (savedInstanceState == null) nav.setSelectedItemId(R.id.nav_home);
+        if (savedInstanceState == null) {
+            int tab = getIntent().getIntExtra("tab", R.id.nav_home);
+            nav.setSelectedItemId(tab);
+        }
     }
 
     private Fragment fragmentFor(int id) {
@@ -58,11 +82,47 @@ public class MainActivity extends AppCompatActivity {
         if (id == R.id.nav_profile) return new ProfileFragment();               // module de Dounia
         if (id == R.id.nav_search) return PlaceholderFragment.of("Recherche de donneurs");   // TODO collegue
         if (id == R.id.nav_publish) return PlaceholderFragment.of("Publier une demande");    // TODO collegue
-        return PlaceholderFragment.of("Notifications");                                      // TODO collegue
+        if (id == R.id.nav_notifications) return new NotificationsFragment();   // onglet Alertes (table Supabase notifications)
+        return PlaceholderFragment.of("Notifications");
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        refreshBadge();
+    }
+
+    /** Pastille sur l'onglet Alertes = nombre de notifications non lues (table Supabase notifications). */
+    public void refreshBadge() {
+        if (nav == null) return;
+        String uid = SessionManager.getUserId(this);
+        if (uid == null) return;
+        SupabaseClient.api(this).getNotifications("eq." + uid).enqueue(new ApiCallback<List<Notification>>(this) {
+            @Override public void onSuccess(List<Notification> list) {
+                if (isDestroyed()) return;
+                int unread = 0;
+                if (list != null) for (Notification n : list) if (!n.is_read) unread++;
+                if (unread > 0) {
+                    BadgeDrawable badge = nav.getOrCreateBadge(R.id.nav_notifications);
+                    badge.setNumber(unread);
+                    badge.setVisible(true);
+                } else {
+                    nav.removeBadge(R.id.nav_notifications);
+                }
+            }
+            @Override public void onFail(String message) { /* silencieux : la pastille n'est qu'un indicateur */ }
+        });
     }
 
     /** Appelee par les fragments (ex : les tuiles de l'accueil) pour changer d'onglet. */
     public void selectTab(int menuItemId) {
         nav.setSelectedItemId(menuItemId);
+    }
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        int tab = intent.getIntExtra("tab", -1);
+        if (tab != -1 && nav != null) nav.setSelectedItemId(tab);
     }
 }

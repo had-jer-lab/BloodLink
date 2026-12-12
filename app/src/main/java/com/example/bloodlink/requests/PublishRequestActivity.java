@@ -433,14 +433,15 @@ public class PublishRequestActivity extends AppCompatActivity {
     // Formulaire
     // ------------------------------------------------------------------
 
-    // Puces d'urgence : rouge quand elles sont sélectionnées, blanc sinon
+    // Puces d'urgence : rouge quand elles sont sélectionnées, couleur de surface du thème sinon (clair/sombre)
     private void styleUrgencyChips() {
         int red = ContextCompat.getColor(this, R.color.pub_red);
         int text = ContextCompat.getColor(this, R.color.pub_text);
         int line = ContextCompat.getColor(this, R.color.pub_line);
         int white = 0xFFFFFFFF;
+        int surface = ContextCompat.getColor(this, R.color.pub_surface);
         int[][] states = {{android.R.attr.state_checked}, {}};
-        ColorStateList bg = new ColorStateList(states, new int[]{red, white});
+        ColorStateList bg = new ColorStateList(states, new int[]{red, surface});
         ColorStateList fg = new ColorStateList(states, new int[]{white, text});
         float density = getResources().getDisplayMetrics().density;
 

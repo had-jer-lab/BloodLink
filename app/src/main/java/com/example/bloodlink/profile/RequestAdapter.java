@@ -41,7 +41,7 @@ public class RequestAdapter extends RecyclerView.Adapter<RequestAdapter.VH> {
         h.group.setText("Groupe : " + r.blood_group);
         h.place.setText("Lieu : " + r.city + " • " + r.quantity + " poche(s)");
         h.status.setText(statusLabel(r.status));
-        h.status.setTextColor(statusColor(r.status));
+        h.status.setTextColor(statusColor(h.itemView.getContext(), r.status));
         h.pill.setText(r.urgency);
         h.pill.getBackground().mutate().setTint(
                 "Très urgent".equals(r.urgency) ? Color.parseColor("#B71C21")
@@ -58,9 +58,9 @@ public class RequestAdapter extends RecyclerView.Adapter<RequestAdapter.VH> {
         if ("annule".equals(s)) return "Annulé";
         return "En attente";
     }
-    static int statusColor(String s) {
-        if ("accepte".equals(s) || "termine".equals(s)) return Color.parseColor("#5DD38A");
-        if ("annule".equals(s)) return Color.parseColor("#B8A9AB");
-        return Color.parseColor("#F2B84B");
+    static int statusColor(android.content.Context c, String s) {
+        if ("accepte".equals(s) || "termine".equals(s)) return androidx.core.content.ContextCompat.getColor(c, R.color.bl_green);
+        if ("annule".equals(s)) return androidx.core.content.ContextCompat.getColor(c, R.color.bl_gray);
+        return androidx.core.content.ContextCompat.getColor(c, R.color.bl_amber);
     }
 }

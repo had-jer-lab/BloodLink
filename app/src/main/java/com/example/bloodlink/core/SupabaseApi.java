@@ -81,4 +81,9 @@ public interface SupabaseApi {
 
     @PATCH("rest/v1/notifications")
     Call<Void> markNotificationRead(@Query("id") String idEq, @Body Map<String, Object> body);   // {"is_read": true}
+
+    // "Tout marquer comme lu" : user_id -> "eq.<uid>", is_read -> "eq.false", corps {"is_read": true}
+    @PATCH("rest/v1/notifications")
+    Call<Void> markAllNotificationsRead(@Query("user_id") String userIdEq, @Query("is_read") String isReadEq,
+                                        @Body Map<String, Object> body);
 }

@@ -16,19 +16,36 @@ import com.google.android.material.switchmaterial.SwitchMaterial;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import android.Manifest;
+import android.content.res.Configuration;
+import android.os.Build;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import com.example.bloodlink.auth.AuthNavigation;
+import com.example.bloodlink.core.NotificationHelper;
+import com.example.bloodlink.core.ThemeHelper;
 
 /** Parametres (sans changement de mot de passe) : notifications, confidentialite, suppression du compte. */
 public class SettingsActivity extends AppCompatActivity {
-    private SwitchMaterial swNotif, swNew, swPhone;
+    private SwitchMaterial swNotif, swNew, swPhone , swDark;
     private String uid;
+
+    private ActivityResultLauncher<String> askNotifPermission;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        askNotifPermission = registerForActivityResult(
+                new ActivityResultContracts.RequestPermission(), granted -> { });
         setContentView(R.layout.activity_settings);
         uid = SessionManager.getUserId(this);
         swNotif = findViewById(R.id.swNotif);
         swNew = findViewById(R.id.swNew);
         swPhone = findViewById(R.id.swPhone);
+        swDark = findViewById(R.id.swDark);
+        boolean darkNow = (getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        swDark.setChecked(darkNow);
+        swDark.setOnCheckedChangeListener((v, c) -> ThemeHelper.set(this, c ? "dark" : "light"));
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         findViewById(R.id.btnDelete).setOnClickListener(v -> confirmDelete());
 
@@ -39,8 +56,20 @@ public class SettingsActivity extends AppCompatActivity {
                 swNew.setChecked(s.notify_new_requests);
                 swPhone.setChecked(s.show_phone);
                 swNew.setEnabled(s.notifications_enabled);
-                swNotif.setOnCheckedChangeListener((v, c) -> { swNew.setEnabled(c); update("notifications_enabled", c); });
-                swNew.setOnCheckedChangeListener((v, c) -> update("notify_new_requests", c));
+                NotificationHelper.setEnabled(SettingsActivity.this, s.notifications_enabled);
+                NotificationHelper.setNewRequests(SettingsActivity.this, s.notify_new_requests);
+
+                swNotif.setOnCheckedChangeListener((v, c) -> {
+                    swNew.setEnabled(c);
+                    NotificationHelper.setEnabled(SettingsActivity.this, c);
+                    update("notifications_enabled", c);
+                    if (c && Build.VERSION.SDK_INT >= 33)
+                        askNotifPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
+                });
+                swNew.setOnCheckedChangeListener((v, c) -> {
+                    NotificationHelper.setNewRequests(SettingsActivity.this, c);
+                    update("notify_new_requests", c);
+                });
                 swPhone.setOnCheckedChangeListener((v, c) -> update("show_phone", c));
             }
         });

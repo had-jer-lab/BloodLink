@@ -12,7 +12,7 @@
                 android:id="@+id/avatarCard"
                 android:layout_width="110dp" android:layout_height="110dp"
                 android:layout_gravity="center_horizontal"
-                app:cardCornerRadius="55dp" app:cardElevation="0dp" app:cardBackgroundColor="#3A1E21">
+                app:cardCornerRadius="55dp" app:cardElevation="0dp" app:cardBackgroundColor="@color/bl_soft">
                 <ImageView android:id="@+id/ivAvatar"
                     android:layout_width="match_parent" android:layout_height="match_parent"
                     android:scaleType="centerCrop"/>

@@ -12,9 +12,16 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import android.content.Intent;
+import android.view.View;
+import androidx.activity.EdgeToEdge;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -38,7 +45,15 @@ public class SearchActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);   // comme MainActivity : la barre du bas se comporte pareil sur les deux ecrans
         setContentView(R.layout.activity_search);
+        final View searchContent = findViewById(R.id.searchContent);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(bars.left, 0, bars.right, bars.bottom);   // meme regle que MainActivity
+            searchContent.setPadding(0, bars.top, 0, 0);           // ici le haut est gere par l'ecran lui-meme
+            return insets;
+        });
 
         etSearch = findViewById(R.id.etSearch);
         ChipGroup chipGroup = findViewById(R.id.chipGroup);
@@ -58,9 +73,9 @@ public class SearchActivity extends AppCompatActivity {
             chip.setCheckable(true);
             chip.setChecked(g.equals("Tous"));
             chip.setChipBackgroundColor(bg);
-            chip.setTextColor(ContextCompat.getColor(this, R.color.white));
+            chip.setTextColor(ContextCompat.getColorStateList(this, R.color.chip_text));
             chip.setChipStrokeColor(ColorStateList.valueOf(
-                    ContextCompat.getColor(this, R.color.stroke)));
+                    ContextCompat.getColor(this, R.color.bl_line)));
             chip.setChipStrokeWidth(2f);
             chip.setCheckedIconVisible(false);
             chip.setOnClickListener(v -> {
@@ -76,12 +91,28 @@ public class SearchActivity extends AppCompatActivity {
                 adapter.filter(selectedGroup, s.toString());
             }
             public void afterTextChanged(Editable s) {}
-        });
+        });;
 
         loadDonors();
 
-        com.google.android.material.bottomnavigation.BottomNavigationView nav = findViewById(R.id.bottomNav);
+
+
+        BottomNavigationView nav = findViewById(R.id.bottomNav);
         nav.setSelectedItemId(R.id.nav_search);
+        nav.setOnItemSelectedListener(item -> {
+            int id = item.getItemId();
+            if (id == R.id.nav_search) return true;               // نحن فيها أصلاً
+            if (id == R.id.nav_publish) {
+                startActivity(new Intent(this, com.example.bloodlink.requests.PublishRequestActivity.class));
+                return false;
+            }
+            Intent i = new Intent(this, com.example.bloodlink.MainActivity.class);
+            i.putExtra("tab", id);
+            i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(i);
+            finish();
+            return false;
+        });
     }
 
     private void loadDonors() {

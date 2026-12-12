@@ -2,11 +2,12 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="bg">#1A0F11</color>
-    <color name="surface">#2A1A1D</color>
-    <color name="stroke">#3D2A2E</color>
-    <color name="red">#EF5350</color>
-    <color name="green_bg">#1F3D2B</color>
-    <color name="green_text">#4CAF50</color>
-    <color name="text_secondary">#A89A9C</color>
+    <color name="bg">#FFF8F8</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="stroke">#ECD9DA</color>
+    <color name="red">#C4161C</color>
+    <color name="green_bg">#E3F4E8</color>
+    <color name="green_text">#2E7D32</color>
+    <color name="text_secondary">#7D6164</color>
+    <color name="text_primary">#2B1416</color>
 </resources>

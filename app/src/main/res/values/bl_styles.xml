@@ -18,7 +18,7 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_weight">1</item>
         <item name="android:layout_marginStart">18dp</item>
-        <item name="android:textColor">@color/bl_white</item>
+        <item name="android:textColor">@color/bl_text</item>
         <item name="android:textSize">17sp</item>
     </style>
     <style name="BL.RowIcon">
@@ -45,7 +45,7 @@
         <item name="android:background">@drawable/bg_input</item>
         <item name="android:paddingStart">16dp</item>
         <item name="android:paddingEnd">16dp</item>
-        <item name="android:textColor">@color/bl_white</item>
+        <item name="android:textColor">@color/bl_text</item>
         <item name="android:textColorHint">@color/bl_gray</item>
         <item name="android:layout_marginTop">6dp</item>
         <item name="android:maxLines">1</item>
