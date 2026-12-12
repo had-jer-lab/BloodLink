@@ -1,6 +1,5 @@
 package com.example.bloodlink.notifications;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -22,7 +21,8 @@ import com.example.bloodlink.core.ApiCallback;
 import com.example.bloodlink.core.SessionManager;
 import com.example.bloodlink.core.SupabaseClient;
 import com.example.bloodlink.core.models.Notification;
-import com.example.bloodlink.profile.MyRequestsActivity;
+import com.example.bloodlink.core.models.RequestItem;
+import com.example.bloodlink.requests.RequestActions;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -106,7 +106,7 @@ public class NotificationsFragment extends Fragment {
         if (getActivity() instanceof MainActivity) ((MainActivity) getActivity()).refreshBadge();
     }
 
-    /** Un appui : marque comme lue puis ouvre l'ecran concerne (ecrans deja existants dans l'application). */
+    /** Un appui : marque comme lue puis ouvre la demande concernee. */
     private void onItemClick(final Notification n, final int position) {
         if (!n.is_read) {
             n.is_read = true;                       // mise a jour immediate, annulee si le serveur refuse
@@ -125,11 +125,26 @@ public class NotificationsFragment extends Fragment {
                         }
                     });
         }
-        if ("new_request".equals(n.type)) {
-            ((MainActivity) requireActivity()).selectTab(R.id.nav_home);   // « Dernieres demandes »
-        } else if (n.request_id != null) {
-            startActivity(new Intent(requireContext(), MyRequestsActivity.class));
-        }
+        openRequest(n);
+    }
+
+    /** Charge la demande liee a la notification et affiche ses options (voir RequestActions). */
+    private void openRequest(final Notification n) {
+        if (n.request_id == null) return;   // demande supprimee : rien a ouvrir
+        Map<String, String> filters = new HashMap<>();
+        filters.put("id", "eq." + n.request_id);
+        SupabaseClient.api(requireContext()).getRequests(filters)
+                .enqueue(new ApiCallback<List<RequestItem>>(requireContext()) {
+                    @Override public void onSuccess(List<RequestItem> list) {
+                        if (!isAdded()) return;
+                        if (list == null || list.isEmpty()) {
+                            Toast.makeText(requireContext(), "Cette demande n'existe plus.", Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+                        if ("interesse".equals(n.type)) RequestActions.showInterested(requireContext(), list.get(0), null);
+                        else RequestActions.show(requireContext(), list.get(0), null);
+                    }
+                });
     }
 
     private void markAllRead() {
