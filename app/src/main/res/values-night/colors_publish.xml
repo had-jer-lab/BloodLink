@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pub_surface">#231416</color>
+    <color name="pub_red">#E8454B</color>
+    <color name="pub_red_dark">#B71C21</color>
+    <color name="pub_text">#F5E9EA</color>
+    <color name="pub_muted">#B8A9AB</color>
+    <color name="pub_line">#3A2428</color>
+    <color name="pub_bg_soft">#3A1F22</color>
+</resources>

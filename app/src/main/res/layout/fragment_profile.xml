@@ -43,7 +43,7 @@
                 android:layout_width="108dp" android:layout_height="108dp"
                 android:layout_gravity="center"
                 app:cardCornerRadius="54dp" app:cardElevation="0dp"
-                app:cardBackgroundColor="#3A1E21"
+                app:cardBackgroundColor="@color/bl_soft"
                 app:strokeColor="@color/bl_bg" app:strokeWidth="4dp">
                 <ImageView android:id="@+id/ivAvatar"
                     android:layout_width="match_parent" android:layout_height="match_parent"
@@ -66,7 +66,7 @@
         <TextView android:id="@+id/tvName"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="14dp" android:gravity="center"
-            android:text="Nom Prénom" android:textColor="@color/bl_white"
+            android:text="Nom Prénom" android:textColor="@color/bl_text"
             android:textSize="26sp" android:textStyle="bold"/>
         <TextView
             android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -81,7 +81,7 @@
             <ImageView style="@style/BL.RowIcon" android:src="@drawable/ic_blood_drop"/>
             <TextView style="@style/BL.RowText" android:text="Groupe sanguin"/>
             <TextView android:id="@+id/tvBlood" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="—" android:textColor="@color/bl_white" android:textSize="20sp" android:textStyle="bold"/>
+                android:text="—" android:textColor="@color/bl_text" android:textSize="20sp" android:textStyle="bold"/>
         </LinearLayout>
         <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/bl_line"/>
 

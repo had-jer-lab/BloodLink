@@ -11,13 +11,13 @@
                 android:padding="22dp" android:src="@drawable/ic_blood_drop" android:tint="@color/bl_red"/>
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="14dp" android:gravity="center" android:text="BloodLink"
-                android:textColor="@color/bl_white" android:textSize="26sp" android:textStyle="bold"/>
+                android:textColor="@color/bl_text" android:textSize="26sp" android:textStyle="bold"/>
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:gravity="center" android:text="Ensemble, faisons la différence"
                 android:textColor="@color/bl_red" android:textSize="15sp"/>
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="24dp" android:lineSpacingExtra="5dp"
-                android:textColor="@color/bl_white" android:textSize="15sp"
+                android:textColor="@color/bl_text" android:textSize="15sp"
                 android:text="BloodLink est une application qui met en relation les personnes qui ont besoin de sang et les donneurs prêts à aider, près de chez eux.\n\nPubliez une demande en quelques secondes en précisant le groupe sanguin, la quantité, le lieu et le degré d'urgence. Les donneurs concernés sont prévenus et peuvent vous répondre directement.\n\nChaque utilisateur peut être à la fois donneur et demandeur, gérer sa disponibilité et suivre ses demandes et son historique de dons.\n\nNotre but : faciliter la recherche de donneurs et sauver des vies grâce à la solidarité de tous."/>
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="28dp" android:gravity="center" android:text="Version 1.0"

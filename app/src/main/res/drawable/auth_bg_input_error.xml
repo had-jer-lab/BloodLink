@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- identique à bg_input (Dounia) mais avec bordure rouge : état « erreur » -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="#2E1B1E"/>
-    <stroke android:width="1.5dp" android:color="#E8454B"/>
+    <solid android:color="@color/bl_card"/>
+    <stroke android:width="1.5dp" android:color="@color/bl_red"/>
     <corners android:radius="14dp"/>
 </shape>

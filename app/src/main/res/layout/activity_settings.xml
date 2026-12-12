@@ -29,6 +29,14 @@
                 app:thumbTint="@color/bl_white" app:trackTint="@color/bl_green"/>
         </LinearLayout>
 
+        <TextView style="@style/BL.Label" android:layout_marginStart="24dp" android:layout_marginTop="24dp" android:text="APPARENCE"/>
+        <LinearLayout style="@style/BL.Row" android:background="@null">
+            <TextView style="@style/BL.RowText" android:layout_marginStart="0dp" android:text="Mode sombre"/>
+            <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swDark"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                app:thumbTint="@color/bl_white" app:trackTint="@color/bl_green"/>
+        </LinearLayout>
+
         <TextView android:id="@+id/btnDelete"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="32dp" android:padding="20dp" android:gravity="center"

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bl_bg">
+    <include layout="@layout/bl_topbar"/>
+    <TextView android:id="@+id/btnMarkAll"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="end" android:layout_marginEnd="16dp"
+        android:padding="8dp" android:text="Tout marquer comme lu"
+        android:textColor="@color/bl_red" android:textSize="14sp" android:textStyle="bold"
+        android:visibility="gone"/>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/recycler"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:padding="16dp" android:clipToPadding="false"/>
+        <TextView android:id="@+id/empty"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:gravity="center" android:padding="24dp"
+            android:textColor="@color/bl_gray" android:textSize="16sp" android:visibility="gone"/>
+        <ProgressBar android:id="@+id/progress"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:visibility="gone"/>
+    </FrameLayout>
+</LinearLayout>

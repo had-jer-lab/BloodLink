@@ -4,7 +4,7 @@
     android:orientation="vertical" android:background="@drawable/bg_card"
     android:padding="16dp" android:layout_marginBottom="8dp">
     <TextView android:id="@+id/tvQuestion" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:textColor="@color/bl_white" android:textSize="15sp" android:textStyle="bold"/>
+        android:textColor="@color/bl_text" android:textSize="15sp" android:textStyle="bold"/>
     <TextView android:id="@+id/tvAnswer" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="8dp" android:textColor="@color/bl_gray" android:textSize="14sp"
         android:visibility="gone"/>
