@@ -33,7 +33,7 @@ public class PlaceholderFragment extends Fragment {
         root.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.bl_bg));
         TextView t = new TextView(requireContext());
         String title = getArguments() == null ? "" : getArguments().getString(ARG_TITLE, "");
-        t.setText(title + "\n\nBientôt disponible");
+        t.setText(title + "\n\n" + getString(R.string.coming_soon));
         t.setGravity(Gravity.CENTER);
         t.setTextColor(ContextCompat.getColor(requireContext(), R.color.bl_gray));
         t.setTextSize(18);

@@ -47,7 +47,7 @@ public class NotificationsFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View v, @Nullable Bundle s) {
-        ((TextView) v.findViewById(R.id.title)).setText("Notifications");
+        ((TextView) v.findViewById(R.id.title)).setText(getString(R.string.notifications));
         empty = v.findViewById(R.id.empty);
         btnMarkAll = v.findViewById(R.id.btnMarkAll);
         progress = v.findViewById(R.id.progress);
@@ -77,7 +77,7 @@ public class NotificationsFragment extends Fragment {
                         items.clear();
                         if (list != null) items.addAll(list);
                         adapter.notifyDataSetChanged();
-                        empty.setText("Aucune notification pour le moment");
+                        empty.setText(getString(R.string.no_notifications));
                         refreshState();
                         refreshBadge();
                     }
@@ -85,7 +85,7 @@ public class NotificationsFragment extends Fragment {
                         if (!isAdded()) return;
                         progress.setVisibility(View.GONE);
                         if (handleExpired(message)) return;
-                        empty.setText("Impossible de charger les notifications");
+                        empty.setText(getString(R.string.err_load_notifs));
                         refreshState();
                     }
                 });
@@ -125,7 +125,8 @@ public class NotificationsFragment extends Fragment {
                         }
                     });
         }
-        openRequest(n);
+        if (n.sender_id != null) RequestActions.showProfile(requireContext(), n.sender_id, n.request_id);
+        else openRequest(n);
     }
 
     /** Charge la demande liee a la notification et affiche ses options (voir RequestActions). */
@@ -138,7 +139,7 @@ public class NotificationsFragment extends Fragment {
                     @Override public void onSuccess(List<RequestItem> list) {
                         if (!isAdded()) return;
                         if (list == null || list.isEmpty()) {
-                            Toast.makeText(requireContext(), "Cette demande n'existe plus.", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(requireContext(), getString(R.string.request_gone), Toast.LENGTH_SHORT).show();
                             return;
                         }
                         if ("interesse".equals(n.type)) RequestActions.showInterested(requireContext(), list.get(0), null);
@@ -164,9 +165,9 @@ public class NotificationsFragment extends Fragment {
 
     /** Jeton expire (401) : retour a la connexion (meme comportement que HomeFragment). */
     private boolean handleExpired(String message) {
-        if (!isAdded() || message == null || !message.startsWith("Session expirée")) return false;
+        if (!isAdded() || !ApiCallback.isExpired(requireContext(), message)) return false;
         SessionManager.clear(requireContext());
-        Toast.makeText(requireContext(), "Session expirée, reconnectez-vous", Toast.LENGTH_LONG).show();
+        Toast.makeText(requireContext(), getString(R.string.err_session_expired), Toast.LENGTH_LONG).show();
         AuthNavigation.openLogin(requireActivity());
         return true;
     }

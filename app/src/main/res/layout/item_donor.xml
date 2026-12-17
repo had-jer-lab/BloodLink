@@ -46,7 +46,7 @@
         android:background="@drawable/bg_badge"
         android:paddingHorizontal="8dp"
         android:paddingVertical="3dp"
-        android:text="Disponible"
+        android:text="@string/available"
         android:textColor="@color/green_text"
         android:textSize="11sp"/>
 

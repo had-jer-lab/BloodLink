@@ -24,23 +24,23 @@
             <TextView android:id="@+id/btnChangePhoto"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal" android:layout_marginTop="10dp"
-                android:padding="8dp" android:text="Changer la photo"
+                android:padding="8dp" android:text="@string/change_photo"
                 android:textColor="@color/bl_red" android:textStyle="bold"/>
 
-            <TextView style="@style/BL.Label" android:text="Prénom"/>
-            <EditText android:id="@+id/etFirst" style="@style/BL.Input" android:hint="Prénom" android:inputType="textPersonName|textCapWords"/>
-            <TextView style="@style/BL.Label" android:text="Nom"/>
-            <EditText android:id="@+id/etLast" style="@style/BL.Input" android:hint="Nom" android:inputType="textPersonName|textCapWords"/>
-            <TextView style="@style/BL.Label" android:text="Téléphone"/>
+            <TextView style="@style/BL.Label" android:text="@string/first_name"/>
+            <EditText android:id="@+id/etFirst" style="@style/BL.Input" android:hint="@string/first_name" android:inputType="textPersonName|textCapWords"/>
+            <TextView style="@style/BL.Label" android:text="@string/last_name"/>
+            <EditText android:id="@+id/etLast" style="@style/BL.Input" android:hint="@string/last_name" android:inputType="textPersonName|textCapWords"/>
+            <TextView style="@style/BL.Label" android:text="@string/phone"/>
             <EditText android:id="@+id/etPhone" style="@style/BL.Input" android:hint="05 55 00 00 00" android:inputType="phone"/>
-            <TextView style="@style/BL.Label" android:text="Ville / Lieu"/>
+            <TextView style="@style/BL.Label" android:text="@string/city_label"/>
             <EditText android:id="@+id/etCity" style="@style/BL.Input" android:hint="Tlemcen" android:inputType="textCapWords"/>
-            <TextView style="@style/BL.Label" android:text="Groupe sanguin"/>
+            <TextView style="@style/BL.Label" android:text="@string/blood_group"/>
             <Spinner android:id="@+id/spBlood" android:layout_width="match_parent" android:layout_height="52dp"
                 android:layout_marginTop="6dp" android:background="@drawable/bg_input" android:paddingStart="8dp"/>
 
             <TextView android:id="@+id/btnSave" style="@style/BL.Button"
-                android:layout_marginTop="28dp" android:text="Enregistrer"/>
+                android:layout_marginTop="28dp" android:text="@string/save"/>
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

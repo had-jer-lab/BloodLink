@@ -22,7 +22,7 @@
                 android:layout_marginTop="28dp" android:layout_marginStart="12dp"
                 android:padding="12dp" android:src="@drawable/ic_back"
                 android:tint="@color/bl_white"
-                android:contentDescription="Retour"/>
+                android:contentDescription="@string/back"/>
             <ImageView
                 android:id="@+id/btnClock"
                 android:layout_width="48dp" android:layout_height="48dp"
@@ -30,7 +30,7 @@
                 android:layout_marginTop="28dp" android:layout_marginEnd="12dp"
                 android:padding="12dp" android:src="@drawable/ic_history"
                 android:tint="@color/bl_white"
-                android:contentDescription="Historique"/>
+                android:contentDescription="@string/history_cd"/>
         </FrameLayout>
 
         <!-- Avatar (chevauche le header) -->
@@ -60,7 +60,7 @@
                 android:background="@drawable/bg_edit_badge"
                 android:padding="8dp" android:src="@drawable/ic_edit"
                 android:tint="@color/bl_white"
-                android:contentDescription="Modifier la photo"/>
+                android:contentDescription="@string/edit_photo"/>
         </FrameLayout>
 
         <TextView android:id="@+id/tvName"
@@ -71,7 +71,7 @@
         <TextView
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="4dp" android:layout_marginBottom="22dp"
-            android:gravity="center" android:text="Donneur &amp; Demandeur"
+            android:gravity="center" android:text="@string/profile_role"
             android:textColor="@color/bl_gray" android:textSize="16sp"/>
 
         <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/bl_line"/>
@@ -79,61 +79,61 @@
         <!-- Groupe sanguin -->
         <LinearLayout style="@style/BL.Row" android:background="@null">
             <ImageView style="@style/BL.RowIcon" android:src="@drawable/ic_blood_drop"/>
-            <TextView style="@style/BL.RowText" android:text="Groupe sanguin"/>
+            <TextView style="@style/BL.RowText" android:text="@string/blood_group"/>
             <TextView android:id="@+id/tvBlood" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="—" android:textColor="@color/bl_text" android:textSize="20sp" android:textStyle="bold"/>
+                android:textDirection="ltr" android:text="—" android:textColor="@color/bl_text" android:textSize="20sp" android:textStyle="bold"/>
         </LinearLayout>
         <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/bl_line"/>
 
         <!-- Disponibilite -->
         <LinearLayout style="@style/BL.Row" android:background="@null" android:paddingTop="12dp" android:paddingBottom="12dp">
             <ImageView style="@style/BL.RowIcon" android:src="@drawable/ic_blood_drop_outline"/>
-            <TextView style="@style/BL.RowText" android:text="Disponibilité"/>
+            <TextView style="@style/BL.RowText" android:text="@string/availability"/>
             <com.google.android.material.switchmaterial.SwitchMaterial
                 android:id="@+id/swAvail"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
-                app:thumbTint="@color/bl_white" app:trackTint="@color/bl_green"/>
+                app:thumbTint="@color/bl_white" app:trackTint="@color/switch_track"/>
         </LinearLayout>
         <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/bl_line"/>
 
         <LinearLayout android:id="@+id/rowEdit" style="@style/BL.Row">
             <ImageView style="@style/BL.RowIcon" android:src="@drawable/ic_person"/>
-            <TextView style="@style/BL.RowText" android:text="Modifier mon profil"/>
+            <TextView style="@style/BL.RowText" android:text="@string/edit_profile"/>
             <ImageView style="@style/BL.Chevron"/>
         </LinearLayout>
         <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/bl_line"/>
 
         <LinearLayout android:id="@+id/rowRequests" style="@style/BL.Row">
             <ImageView style="@style/BL.RowIcon" android:src="@drawable/ic_list"/>
-            <TextView style="@style/BL.RowText" android:text="Mes demandes"/>
+            <TextView style="@style/BL.RowText" android:text="@string/my_requests"/>
             <ImageView style="@style/BL.Chevron"/>
         </LinearLayout>
         <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/bl_line"/>
 
         <LinearLayout android:id="@+id/rowHistory" style="@style/BL.Row">
             <ImageView style="@style/BL.RowIcon" android:src="@drawable/ic_history"/>
-            <TextView style="@style/BL.RowText" android:text="Mon historique"/>
+            <TextView style="@style/BL.RowText" android:text="@string/my_history"/>
             <ImageView style="@style/BL.Chevron"/>
         </LinearLayout>
         <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/bl_line"/>
 
         <LinearLayout android:id="@+id/rowSettings" style="@style/BL.Row">
             <ImageView style="@style/BL.RowIcon" android:src="@drawable/ic_settings"/>
-            <TextView style="@style/BL.RowText" android:text="Paramètres"/>
+            <TextView style="@style/BL.RowText" android:text="@string/settings"/>
             <ImageView style="@style/BL.Chevron"/>
         </LinearLayout>
         <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/bl_line"/>
 
         <LinearLayout android:id="@+id/rowHelp" style="@style/BL.Row">
             <ImageView style="@style/BL.RowIcon" android:src="@drawable/ic_help"/>
-            <TextView style="@style/BL.RowText" android:text="Aide &amp; Support"/>
+            <TextView style="@style/BL.RowText" android:text="@string/help_support"/>
             <ImageView style="@style/BL.Chevron"/>
         </LinearLayout>
         <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/bl_line"/>
 
         <LinearLayout android:id="@+id/rowLogout" style="@style/BL.Row">
             <ImageView style="@style/BL.RowIcon" android:src="@drawable/ic_logout"/>
-            <TextView style="@style/BL.RowText" android:text="Déconnexion"/>
+            <TextView style="@style/BL.RowText" android:text="@string/logout"/>
             <ImageView style="@style/BL.Chevron"/>
         </LinearLayout>
 

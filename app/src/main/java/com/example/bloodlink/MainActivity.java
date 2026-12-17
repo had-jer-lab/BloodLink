@@ -4,6 +4,15 @@ import com.example.bloodlink.search.SearchActivity;
 import com.example.bloodlink.requests.PublishRequestActivity;
 
 import android.os.Bundle;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.Manifest;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import com.example.bloodlink.core.NotificationHelper;
+import java.util.HashSet;
+import java.util.Set;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -48,11 +57,14 @@ public class MainActivity extends AppCompatActivity {
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             // pas de marge en haut : chaque ecran gere sa propre barre du haut (comme le profil de Dounia)
-            v.setPadding(bars.left, 0, bars.right, bars.bottom);
+            v.setPadding(bars.left, 0, bars.right, 0);
             return insets;
         });
 
-        nav = findViewById(R.id.bottomNav);
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
+        }
         nav = findViewById(R.id.bottomNav);
         nav.setOnItemSelectedListener(item -> {
             int id = item.getItemId();
@@ -80,16 +92,52 @@ public class MainActivity extends AppCompatActivity {
     private Fragment fragmentFor(int id) {
         if (id == R.id.nav_home) return new HomeFragment();
         if (id == R.id.nav_profile) return new ProfileFragment();               // module de Dounia
-        if (id == R.id.nav_search) return PlaceholderFragment.of("Recherche de donneurs");   // TODO collegue
-        if (id == R.id.nav_publish) return PlaceholderFragment.of("Publier une demande");    // TODO collegue
+        if (id == R.id.nav_search) return PlaceholderFragment.of(getString(R.string.search_title));   // TODO collegue
+        if (id == R.id.nav_publish) return PlaceholderFragment.of(getString(R.string.publish_title));    // TODO collegue
         if (id == R.id.nav_notifications) return new NotificationsFragment();   // onglet Alertes (table Supabase notifications)
-        return PlaceholderFragment.of("Notifications");
+        return PlaceholderFragment.of(getString(R.string.notifications));
     }
+
+    private final Handler poll = new Handler(Looper.getMainLooper());
+    private final Runnable tick = new Runnable() {
+        @Override public void run() {
+            refreshBadge();
+            poll.postDelayed(this, 30_000);
+        }
+    };
 
     @Override
     protected void onResume() {
         super.onResume();
-        refreshBadge();
+        poll.post(tick);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        poll.removeCallbacks(tick);
+    }
+
+    /** Notification Android pour chaque alerte nouvelle, seulement si les notifications sont activees. */
+    private void alertNew(List<Notification> list) {
+        SupabaseClient.api(this).getSettings("eq." + SessionManager.getUserId(this))
+                .enqueue(new ApiCallback<List<com.example.bloodlink.core.models.UserSettings>>(this) {
+                    @Override public void onSuccess(List<com.example.bloodlink.core.models.UserSettings> l) {
+                        boolean enabled = l == null || l.isEmpty() || l.get(0).notifications_enabled;
+                        if (!enabled) androidx.core.app.NotificationManagerCompat.from(MainActivity.this).cancelAll();
+                        SharedPreferences p = getSharedPreferences("bloodlink_alerted", MODE_PRIVATE);
+                        Set<String> seen = p.getStringSet("ids", new HashSet<>());
+                        Set<String> unread = new HashSet<>();
+                        for (Notification n : list) {
+                            if (n.is_read) continue;
+                            unread.add(n.id);
+                            if (enabled && !seen.contains(n.id))
+                                NotificationHelper.show(MainActivity.this, n.id.hashCode(), n.title, n.body);
+                        }
+                        p.edit().putStringSet("ids", unread).apply();
+                    }
+                    @Override public void onFail(String message) { /* reessaye au prochain tour */ }
+                });
     }
 
     /** Pastille sur l'onglet Alertes = nombre de notifications non lues (table Supabase notifications). */
@@ -100,6 +148,7 @@ public class MainActivity extends AppCompatActivity {
         SupabaseClient.api(this).getNotifications("eq." + uid).enqueue(new ApiCallback<List<Notification>>(this) {
             @Override public void onSuccess(List<Notification> list) {
                 if (isDestroyed()) return;
+                if (list != null) alertNew(list);
                 int unread = 0;
                 if (list != null) for (Notification n : list) if (!n.is_read) unread++;
                 if (unread > 0) {

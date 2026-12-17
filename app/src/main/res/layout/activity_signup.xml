@@ -9,7 +9,7 @@
             <ImageView android:layout_width="96dp" android:layout_height="115dp"
                 android:layout_gravity="center_horizontal" android:src="@drawable/auth_logo"
                 android:importantForAccessibility="no"/>
-            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            <LinearLayout android:layoutDirection="ltr" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal" android:orientation="horizontal">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:text="Blood" android:textColor="@color/bl_text" android:textSize="30sp" android:textStyle="bold"/>
@@ -17,64 +17,64 @@
                     android:text="Link" android:textColor="@color/bl_red" android:textSize="30sp" android:textStyle="bold"/>
             </LinearLayout>
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="14dp" android:gravity="center" android:text="Créer un compte"
+                android:layout_marginTop="14dp" android:gravity="center" android:text="@string/signup_title"
                 android:textColor="@color/bl_text" android:textSize="22sp" android:textStyle="bold"/>
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginBottom="6dp" android:gravity="center" android:text="Rejoignez la communauté des donneurs"
+                android:layout_marginBottom="6dp" android:gravity="center" android:text="@string/signup_sub"
                 android:textColor="@color/bl_gray" android:textSize="14sp"/>
-            <TextView style="@style/BL.Label" android:text="Prénom"/>
-            <EditText android:id="@+id/etFirst" style="@style/BL.Input" android:hint="Prénom"
+            <TextView style="@style/BL.Label" android:text="@string/first_name"/>
+            <EditText android:id="@+id/etFirst" style="@style/BL.Input" android:hint="@string/first_name"
                 android:imeOptions="actionNext" android:inputType="textPersonName|textCapWords"/>
             <TextView android:id="@+id/errFirst" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_marginTop="4dp" android:textColor="@color/bl_red" android:textSize="12sp" android:visibility="gone"/>
-            <TextView style="@style/BL.Label" android:text="Nom"/>
-            <EditText android:id="@+id/etLast" style="@style/BL.Input" android:hint="Nom"
+            <TextView style="@style/BL.Label" android:text="@string/last_name"/>
+            <EditText android:id="@+id/etLast" style="@style/BL.Input" android:hint="@string/last_name"
                 android:imeOptions="actionNext" android:inputType="textPersonName|textCapWords"/>
             <TextView android:id="@+id/errLast" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_marginTop="4dp" android:textColor="@color/bl_red" android:textSize="12sp" android:visibility="gone"/>
-            <TextView style="@style/BL.Label" android:text="Email"/>
+            <TextView style="@style/BL.Label" android:text="@string/email"/>
             <EditText android:id="@+id/etEmail" style="@style/BL.Input" android:hint="nom@mail.com"
                 android:imeOptions="actionNext" android:inputType="textEmailAddress"/>
             <TextView android:id="@+id/errEmail" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_marginTop="4dp" android:textColor="@color/bl_red" android:textSize="12sp" android:visibility="gone"/>
-            <TextView style="@style/BL.Label" android:text="Téléphone"/>
+            <TextView style="@style/BL.Label" android:text="@string/phone"/>
             <EditText android:id="@+id/etPhone" style="@style/BL.Input" android:hint="05 55 00 00 00"
                 android:imeOptions="actionNext" android:inputType="phone"/>
             <TextView android:id="@+id/errPhone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_marginTop="4dp" android:textColor="@color/bl_red" android:textSize="12sp" android:visibility="gone"/>
-            <TextView style="@style/BL.Label" android:text="Ville / Lieu"/>
+            <TextView style="@style/BL.Label" android:text="@string/city_label"/>
             <EditText android:id="@+id/etCity" style="@style/BL.Input" android:hint="Tlemcen"
                 android:imeOptions="actionNext" android:inputType="textCapWords"/>
             <TextView android:id="@+id/errCity" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_marginTop="4dp" android:textColor="@color/bl_red" android:textSize="12sp" android:visibility="gone"/>
-            <TextView style="@style/BL.Label" android:text="Groupe sanguin"/>
+            <TextView style="@style/BL.Label" android:text="@string/blood_group"/>
             <Spinner android:id="@+id/spBlood" android:layout_width="match_parent" android:layout_height="52dp"
                 android:layout_marginTop="6dp" android:background="@drawable/bg_input" android:paddingStart="8dp"/>
             <TextView android:id="@+id/errBlood" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_marginTop="4dp" android:textColor="@color/bl_red" android:textSize="12sp" android:visibility="gone"/>
-            <TextView style="@style/BL.Label" android:text="Mot de passe"/>
+            <TextView style="@style/BL.Label" android:text="@string/password"/>
             <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
-                <EditText android:id="@+id/etPassword" style="@style/BL.Input" android:hint="8 caractères min."
+                <EditText android:id="@+id/etPassword" style="@style/BL.Input" android:hint="@string/password_hint_min"
                     android:imeOptions="actionNext" android:inputType="textPassword" android:paddingEnd="52dp"/>
                 <ImageView android:id="@+id/eyePassword" android:layout_width="48dp" android:layout_height="52dp"
                     android:layout_marginTop="6dp" android:layout_gravity="end" android:padding="13dp"
                     android:src="@drawable/auth_ic_eye" android:tint="@color/bl_gray"
-                    android:contentDescription="Afficher le mot de passe"/>
+                    android:contentDescription="@string/show_password"/>
             </FrameLayout>
             <TextView android:id="@+id/errPassword" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_marginTop="4dp" android:textColor="@color/bl_red" android:textSize="12sp" android:visibility="gone"/>
-            <TextView style="@style/BL.Label" android:text="Confirmer le mot de passe"/>
+            <TextView style="@style/BL.Label" android:text="@string/confirm_password"/>
             <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
-                <EditText android:id="@+id/etConfirm" style="@style/BL.Input" android:hint="Confirmer le mot de passe"
+                <EditText android:id="@+id/etConfirm" style="@style/BL.Input" android:hint="@string/confirm_password"
                     android:imeOptions="actionDone" android:inputType="textPassword" android:paddingEnd="52dp"/>
                 <ImageView android:id="@+id/eyeConfirm" android:layout_width="48dp" android:layout_height="52dp"
                     android:layout_marginTop="6dp" android:layout_gravity="end" android:padding="13dp"
                     android:src="@drawable/auth_ic_eye" android:tint="@color/bl_gray"
-                    android:contentDescription="Afficher le mot de passe"/>
+                    android:contentDescription="@string/show_password"/>
             </FrameLayout>
             <TextView android:id="@+id/errConfirm" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_marginTop="4dp" android:textColor="@color/bl_red" android:textSize="12sp" android:visibility="gone"/>
             <TextView android:id="@+id/btnSignUp" style="@style/BL.Button"
                 android:layout_marginTop="28dp" android:clickable="true" android:focusable="true"
-                android:foreground="?attr/selectableItemBackground" android:text="Créer mon compte"/>
+                android:foreground="?attr/selectableItemBackground" android:text="@string/signup_btn"/>
             <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal" android:layout_marginTop="20dp" android:orientation="horizontal">
                 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="Vous avez déjà un compte ? " android:textColor="@color/bl_gray" android:textSize="14sp"/>
+                    android:text="@string/have_account" android:textColor="@color/bl_gray" android:textSize="14sp"/>
                 <TextView android:id="@+id/tvLogin" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:padding="4dp" android:text="Connectez-vous" android:textColor="@color/bl_red"
+                    android:padding="4dp" android:text="@string/login_link" android:textColor="@color/bl_red"
                     android:textSize="14sp" android:textStyle="bold"/>
             </LinearLayout>
         </LinearLayout>

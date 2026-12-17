@@ -32,9 +32,11 @@ public class DonationAdapter extends RecyclerView.Adapter<DonationAdapter.VH> {
 
     @Override public void onBindViewHolder(@NonNull VH h, int i) {
         Donation d = items.get(i);
-        h.title.setText("Don de sang • " + (d.blood_group == null ? "" : d.blood_group));
+        android.content.Context ctx = h.itemView.getContext();
+        String bg = com.example.bloodlink.core.LocaleHelper.ltr(d.blood_group == null ? "" : d.blood_group);
+        h.title.setText(ctx.getString("recu".equals(d.status) ? R.string.don_received : R.string.don_given, bg));
         h.place.setText((d.place == null ? "" : d.place + " – ") + (d.city == null ? "" : d.city));
-        h.date.setText(TimeUtils.date(d.donated_at));
+        h.date.setText(TimeUtils.date(ctx, d.donated_at));
     }
 
     @Override public int getItemCount() { return items.size(); }

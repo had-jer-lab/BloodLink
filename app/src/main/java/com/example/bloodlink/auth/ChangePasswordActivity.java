@@ -27,7 +27,7 @@ public class ChangePasswordActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_change_password);
-        ((TextView) findViewById(R.id.title)).setText("Changer le mot de passe");
+        ((TextView) findViewById(R.id.title)).setText(getString(R.string.change_password));
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
 
         etCurrent = findViewById(R.id.etCurrent); errCurrent = findViewById(R.id.errCurrent);
@@ -50,18 +50,18 @@ public class ChangePasswordActivity extends AppCompatActivity {
         String confirm = etConfirm.getText().toString();
         boolean ok = true;
 
-        if (current.isEmpty()) { AuthUi.error(etCurrent, errCurrent, "Entrez votre mot de passe actuel"); ok = false; }
-        if (newPass.isEmpty()) { AuthUi.error(etNew, errNew, "Entrez un nouveau mot de passe"); ok = false; }
-        else if (!AuthRules.isStrongPassword(newPass)) { AuthUi.error(etNew, errNew, "8 caractères min., avec au moins une lettre et un chiffre"); ok = false; }
-        else if (newPass.equals(current)) { AuthUi.error(etNew, errNew, "Le nouveau mot de passe doit être différent de l'ancien"); ok = false; }
-        if (confirm.isEmpty()) { AuthUi.error(etConfirm, errConfirm, "Confirmez le nouveau mot de passe"); ok = false; }
-        else if (!confirm.equals(newPass)) { AuthUi.error(etConfirm, errConfirm, "Les mots de passe ne correspondent pas"); ok = false; }
+        if (current.isEmpty()) { AuthUi.error(etCurrent, errCurrent, getString(R.string.cp_err_current)); ok = false; }
+        if (newPass.isEmpty()) { AuthUi.error(etNew, errNew, getString(R.string.cp_err_new)); ok = false; }
+        else if (!AuthRules.isStrongPassword(newPass)) { AuthUi.error(etNew, errNew, getString(R.string.err_password_weak_rule)); ok = false; }
+        else if (newPass.equals(current)) { AuthUi.error(etNew, errNew, getString(R.string.cp_err_same)); ok = false; }
+        if (confirm.isEmpty()) { AuthUi.error(etConfirm, errConfirm, getString(R.string.cp_err_confirm)); ok = false; }
+        else if (!confirm.equals(newPass)) { AuthUi.error(etConfirm, errConfirm, getString(R.string.err_password_mismatch)); ok = false; }
         if (!ok) return;
 
         String email = SessionManager.getEmail(this);
         if (email == null) { AuthNavigation.openLogin(this); return; }
 
-        AuthUi.setBusy(btnSave, true, "Changer le mot de passe", "Vérification...");
+        AuthUi.setBusy(btnSave, true, getString(R.string.change_password), getString(R.string.cp_checking));
         // 1) verifier l'ancien mot de passe
         Map<String, Object> login = new HashMap<>();
         login.put("email", email);
@@ -74,8 +74,8 @@ public class ChangePasswordActivity extends AppCompatActivity {
                     updatePassword(b.access_token, newPass);
                 } else {
                     done();
-                    if (r.code() == 400 || r.code() == 401) AuthUi.error(etCurrent, errCurrent, "Mot de passe actuel incorrect");
-                    else Toast.makeText(ChangePasswordActivity.this, "Erreur serveur (" + r.code() + ")", Toast.LENGTH_LONG).show();
+                    if (r.code() == 400 || r.code() == 401) AuthUi.error(etCurrent, errCurrent, getString(R.string.cp_err_wrong_current));
+                    else Toast.makeText(ChangePasswordActivity.this, getString(R.string.err_server, String.valueOf(r.code())), Toast.LENGTH_LONG).show();
                 }
             }
             @Override public void onFailure(Call<LoginResponse> c, Throwable t) { done(); noNetwork(); }
@@ -90,19 +90,19 @@ public class ChangePasswordActivity extends AppCompatActivity {
             @Override public void onResponse(Call<Void> c, Response<Void> r) {
                 done();
                 if (r.isSuccessful()) {
-                    Toast.makeText(ChangePasswordActivity.this, "Mot de passe modifié", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(ChangePasswordActivity.this, getString(R.string.cp_changed), Toast.LENGTH_SHORT).show();
                     finish();
                     return;
                 }
                 String code = AuthErrors.code(r);
-                if (code.equals("same_password")) AuthUi.error(etNew, errNew, "Le nouveau mot de passe doit être différent de l'ancien");
-                else if (code.equals("weak_password")) AuthUi.error(etNew, errNew, "Mot de passe trop faible");
-                else Toast.makeText(ChangePasswordActivity.this, "Modification impossible (" + r.code() + ")", Toast.LENGTH_LONG).show();
+                if (code.equals("same_password")) AuthUi.error(etNew, errNew, getString(R.string.cp_err_same));
+                else if (code.equals("weak_password")) AuthUi.error(etNew, errNew, getString(R.string.err_password_weak));
+                else Toast.makeText(ChangePasswordActivity.this, getString(R.string.cp_failed, String.valueOf(r.code())), Toast.LENGTH_LONG).show();
             }
             @Override public void onFailure(Call<Void> c, Throwable t) { done(); noNetwork(); }
         });
     }
 
-    private void done() { AuthUi.setBusy(btnSave, false, "Changer le mot de passe", "Vérification..."); }
-    private void noNetwork() { Toast.makeText(this, "Pas de connexion internet", Toast.LENGTH_LONG).show(); }
+    private void done() { AuthUi.setBusy(btnSave, false, getString(R.string.change_password), getString(R.string.cp_checking)); }
+    private void noNetwork() { Toast.makeText(this, getString(R.string.err_no_internet), Toast.LENGTH_LONG).show(); }
 }

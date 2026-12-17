@@ -11,7 +11,7 @@ public class AboutActivity extends AppCompatActivity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         setContentView(R.layout.activity_about);
-        ((TextView) findViewById(R.id.title)).setText("À propos");
+        ((TextView) findViewById(R.id.title)).setText(getString(R.string.about_title));
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
     }
 }

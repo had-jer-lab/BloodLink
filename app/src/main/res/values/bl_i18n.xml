@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Retour</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Annuler</string>
+    <string name="close">Fermer</string>
+    <string name="save">Enregistrer</string>
+    <string name="send">Envoyer</string>
+    <string name="no">Non</string>
+    <string name="remove">Retirer</string>
+    <string name="confirm">Confirmer</string>
+    <string name="loading">Chargement...</string>
+    <string name="email">Email</string>
+    <string name="phone">Téléphone</string>
+    <string name="password">Mot de passe</string>
+    <string name="first_name">Prénom</string>
+    <string name="last_name">Nom</string>
+    <string name="blood_group">Groupe sanguin</string>
+    <string name="city_label">Ville / Lieu</string>
+    <string name="city">Ville</string>
+    <string name="change_photo">Changer la photo</string>
+    <string name="edit_photo">Modifier la photo</string>
+    <string name="show_password">Afficher le mot de passe</string>
+    <string name="notifications">Notifications</string>
+    <string name="all">Tous</string>
+    <string name="unknown_user">Utilisateur</string>
+    <string name="unknown_donor">Donneur</string>
+    <string name="nav_home">Accueil</string>
+    <string name="nav_search">Recherche</string>
+    <string name="nav_publish">Publier</string>
+    <string name="nav_alerts">Alertes</string>
+    <string name="nav_profile">Profil</string>
+    <string name="home_hello">Bonjour %1$s 👋</string>
+    <string name="home_hello_default">Bonjour 👋</string>
+    <string name="home_tagline">Ensemble, faisons la différence</string>
+    <string name="home_banner">Donner du sang,&#10;c\'est offrir la vie ♡</string>
+    <string name="tile_search">Rechercher donneurs</string>
+    <string name="publish_title">Publier une demande</string>
+    <string name="tile_notifs">Mes notifications</string>
+    <string name="tile_profile">Mon profil</string>
+    <string name="latest_requests">Dernières demandes</string>
+    <string name="see_all">Voir tout ›</string>
+    <string name="no_requests">Aucune demande pour le moment</string>
+    <string name="err_load_requests">Impossible de charger les demandes</string>
+    <string name="coming_soon">Bientôt disponible</string>
+    <string name="login_title">Connexion</string>
+    <string name="login_sub">Connectez-vous pour continuer</string>
+    <string name="forgot">Mot de passe oublié ?</string>
+    <string name="login_btn">Se connecter</string>
+    <string name="login_busy">Connexion...</string>
+    <string name="no_account">"Vous n\'avez pas de compte ? "</string>
+    <string name="signup_link">Inscrivez-vous</string>
+    <string name="signup_title">Créer un compte</string>
+    <string name="signup_sub">Rejoignez la communauté des donneurs</string>
+    <string name="confirm_password">Confirmer le mot de passe</string>
+    <string name="signup_btn">Créer mon compte</string>
+    <string name="signup_busy">Création...</string>
+    <string name="have_account">"Vous avez déjà un compte ? "</string>
+    <string name="login_link">Connectez-vous</string>
+    <string name="splash_tagline">Donner • Connecter • Sauver</string>
+    <string name="lang_switch_to">العربية</string>
+    <string name="password_hint_min">8 caractères min.</string>
+    <string name="signup_group_hint">Groupe sanguin</string>
+    <string name="err_email_required">Entrez votre email</string>
+    <string name="err_email_invalid">Adresse email invalide</string>
+    <string name="err_password_required">Entrez votre mot de passe</string>
+    <string name="err_email_not_confirmed">Email non confirmé : ouvrez le lien reçu par mail</string>
+    <string name="err_bad_credentials">Email ou mot de passe incorrect</string>
+    <string name="err_server">Erreur serveur (%1$s)</string>
+    <string name="err_no_internet">Pas de connexion internet</string>
+    <string name="err_session_expired">Session expirée, reconnectez-vous</string>
+    <string name="err_first_required">Le prénom est obligatoire</string>
+    <string name="err_first_invalid">Prénom invalide (lettres uniquement)</string>
+    <string name="err_last_required">Le nom est obligatoire</string>
+    <string name="err_last_invalid">Nom invalide (lettres uniquement)</string>
+    <string name="err_email_required2">L\'email est obligatoire</string>
+    <string name="err_email_invalid2">Adresse email invalide (ex : nom@mail.com)</string>
+    <string name="err_phone_required">Le numéro de téléphone est obligatoire</string>
+    <string name="err_phone_invalid">Numéro invalide : 05, 06 ou 07 + 8 chiffres</string>
+    <string name="err_city_required">La ville est obligatoire</string>
+    <string name="err_blood_required">Choisissez votre groupe sanguin</string>
+    <string name="err_password_required2">Le mot de passe est obligatoire</string>
+    <string name="err_password_weak_rule">8 caractères min., avec au moins une lettre et un chiffre</string>
+    <string name="err_confirm_required">Confirmez votre mot de passe</string>
+    <string name="err_password_mismatch">Les mots de passe ne correspondent pas</string>
+    <string name="signup_ok">Compte créé avec succès</string>
+    <string name="signup_confirm_mail">Compte créé. Confirmez votre email puis connectez-vous.</string>
+    <string name="err_email_exists">Un compte existe déjà avec cet email</string>
+    <string name="err_password_weak">Mot de passe trop faible</string>
+    <string name="err_rate_limit">Trop de tentatives, réessayez dans quelques minutes</string>
+    <string name="err_server_signup">Erreur serveur (%1$s) : vérifiez le trigger SQL de la table profiles</string>
+    <string name="err_signup_failed">Inscription impossible (%1$s)</string>
+    <string name="fp_title">Mot de passe oublié</string>
+    <string name="fp_send_code">Envoyer le code</string>
+    <string name="fp_code_hint">Code reçu par email</string>
+    <string name="fp_new_hint">Nouveau mot de passe (8 caractères min.)</string>
+    <string name="fp_new_title">Nouveau mot de passe</string>
+    <string name="fp_validate">Valider</string>
+    <string name="fp_min8">8 caractères minimum</string>
+    <string name="fp_changed">Mot de passe modifié. Connectez-vous.</string>
+    <string name="fp_bad_code">Code invalide ou expiré</string>
+    <string name="cp_intro">Pour votre sécurité, saisissez d\'abord votre mot de passe actuel.</string>
+    <string name="current_password">Mot de passe actuel</string>
+    <string name="new_password">Nouveau mot de passe</string>
+    <string name="confirm_new_password">Confirmer le nouveau mot de passe</string>
+    <string name="change_password">Changer le mot de passe</string>
+    <string name="cp_checking">Vérification...</string>
+    <string name="cp_err_current">Entrez votre mot de passe actuel</string>
+    <string name="cp_err_new">Entrez un nouveau mot de passe</string>
+    <string name="cp_err_same">Le nouveau mot de passe doit être différent de l\'ancien</string>
+    <string name="cp_err_confirm">Confirmez le nouveau mot de passe</string>
+    <string name="cp_err_wrong_current">Mot de passe actuel incorrect</string>
+    <string name="cp_changed">Mot de passe modifié</string>
+    <string name="cp_failed">Modification impossible (%1$s)</string>
+    <string name="search_title">Rechercher des donneurs</string>
+    <string name="search_hint">Rechercher par groupe sanguin...</string>
+    <string name="filters">Filtres</string>
+    <string name="available">Disponible</string>
+    <string name="err_connection">Connexion impossible</string>
+    <string name="pub_group_hint">Groupe sanguin recherché *</string>
+    <string name="pub_hospital_hint">Hôpital / établissement *</string>
+    <string name="pub_quantity_hint">Quantité (en poches) *</string>
+    <string name="pub_place_hint">Lieu *</string>
+    <string name="pub_deadline_hint">Besoin avant le *</string>
+    <string name="pub_phone_hint">Téléphone de contact *</string>
+    <string name="pub_phone_hidden">Votre numéro est masqué (Paramètres > Afficher mon numéro). Les donneurs vous contacteront par l\'application.</string>
+    <string name="pub_urgency">Degré d\'urgence</string>
+    <string name="urgency_normal">Normal</string>
+    <string name="urgency_urgent">Urgent</string>
+    <string name="urgency_very_urgent">Très urgent</string>
+    <string name="pub_message_hint">Message (optionnel)</string>
+    <string name="pub_rx_title">Ordonnance médicale (optionnel)</string>
+    <string name="pub_rx_help">Une photo de l\'ordonnance aide les donneurs à vérifier la demande. Elle n\'est visible que par les utilisateurs connectés.</string>
+    <string name="pub_rx_add">Ajouter une photo de l\'ordonnance</string>
+    <string name="pub_rx_photo">Photo de l\'ordonnance</string>
+    <string name="pub_submit">Publier la demande</string>
+    <string name="pub_compat">%1$s peut recevoir de : %2$s</string>
+    <string name="pub_compat_all">tous les groupes (A, B, AB, O)</string>
+    <string name="pub_date_fmt">EEE d MMM yyyy \'à\' HH:mm</string>
+    <string name="pub_date_title">Besoin avant le</string>
+    <string name="pub_time_title">Heure limite</string>
+    <string name="pub_err_unreadable">Image illisible. Choisissez une autre photo.</string>
+    <string name="pub_err_hospital">Indiquez l\'hôpital ou l\'établissement</string>
+    <string name="pub_err_quantity">Entre 1 et 20 poches</string>
+    <string name="pub_err_deadline">Choisissez une date et une heure à venir</string>
+    <string name="pub_err_phone_required">Indiquez un numéro pour être joint</string>
+    <string name="pub_err_phone_invalid">Numéro invalide (8 à 15 chiffres)</string>
+    <string name="pub_err_group_city">Choisissez un groupe sanguin et un lieu.</string>
+    <string name="err_session_expired_dot">Session expirée. Reconnectez-vous.</string>
+    <string name="pub_err_rx_upload">Ordonnance non envoyée : %1$s</string>
+    <string name="pub_err_rx_read">Impossible de lire la photo de l\'ordonnance.</string>
+    <string name="err_no_internet_check">Pas de connexion Internet. Vérifiez votre réseau.</string>
+    <string name="err_internal">Erreur interne : %1$s</string>
+    <string name="err_rls">Action refusée par Supabase (règle RLS) : %1$s</string>
+    <string name="err_generic_code">Erreur %1$s : %2$s</string>
+    <string name="req_published_cd">Demande publiée</string>
+    <string name="req_published_title">Demande publiée\navec succès !</string>
+    <string name="req_published_sub">Les donneurs concernés\nseront notifiés bientôt.</string>
+    <string name="back_home">Retour à l\'accueil</string>
+    <string name="mark_all_read">Tout marquer comme lu</string>
+    <string name="no_notifications">Aucune notification pour le moment</string>
+    <string name="err_load_notifs">Impossible de charger les notifications</string>
+    <string name="request_gone">Cette demande n\'existe plus.</string>
+    <string name="channel_name">Demandes de sang</string>
+    <string name="time_now">à l\'instant</string>
+    <string name="time_min">il y a %1$s min</string>
+    <string name="time_hour">il y a %1$s h</string>
+    <string name="time_yesterday">hier</string>
+    <string name="time_days">il y a %1$s j</string>
+    <string name="req_group">Groupe : %1$s</string>
+    <string name="req_place">Lieu : %1$s%2$s • %3$s poche(s)</string>
+    <string name="req_before">Avant le %1$s</string>
+    <string name="status_pending">En attente</string>
+    <string name="status_accepted">Accepté</string>
+    <string name="status_done">Terminé</string>
+    <string name="status_cancelled">Annulé</string>
+    <string name="status_deleted">Supprimé</string>
+    <string name="status_expired">Expirée</string>
+    <string name="don_received">Don reçu • %1$s</string>
+    <string name="don_given">Vous avez donné • %1$s</string>
+    <string name="act_interested">Donneurs intéressés</string>
+    <string name="act_im_interested">Je suis intéressé</string>
+    <string name="act_view_requester">Voir le profil du demandeur</string>
+    <string name="act_view_map">Voir le lieu sur la carte</string>
+    <string name="act_call_requester">Appeler le demandeur</string>
+    <string name="act_complete">Marquer comme terminé</string>
+    <string name="act_cancel_request">Annuler la demande</string>
+    <string name="act_delete">Supprimer</string>
+    <string name="act_delete_request">Supprimer la demande</string>
+    <string name="act_accept">Accepter</string>
+    <string name="act_call">Appeler</string>
+    <string name="act_message">Envoyer un message</string>
+    <string name="act_view_city">Voir sa ville sur la carte</string>
+    <string name="act_request_options">Options de la demande</string>
+    <string name="act_dialog_title">Groupe %1$s • %2$s</string>
+    <string name="no_interested">Aucun donneur intéressé pour le moment.</string>
+    <string name="donor_accepted_tag">" • ✔ accepté"</string>
+    <string name="donor_unavailable_tag">" • indisponible"</string>
+    <string name="donor_available_tag">" • disponible"</string>
+    <string name="profile_unavailable">Profil indisponible.</string>
+    <string name="card_blood">\nGroupe sanguin : %1$s</string>
+    <string name="card_city">\nVille : %1$s</string>
+    <string name="card_phone">\nTéléphone : %1$s</string>
+    <string name="card_phone_hidden">non partagé</string>
+    <string name="your_message">Votre message</string>
+    <string name="msg_sent">Message envoyé.</string>
+    <string name="donor_accepted_toast">Donneur accepté. Il a été notifié.</string>
+    <string name="confirm_complete_msg">Marquer cette demande comme terminée ? Les donneurs (acceptés, sinon intéressés) recevront un remerciement et un don sera ajouté à son historique.</string>
+    <string name="btn_complete">Terminer</string>
+    <string name="request_completed">Demande terminée. Merci !</string>
+    <string name="interest_thanks">Merci ! Le demandeur a été informé.</string>
+    <string name="interest_already">Vous avez déjà répondu à cette demande.</string>
+    <string name="cant_open_dialer">Impossible d\'ouvrir le composeur</string>
+    <string name="no_map_app">Aucune application de carte</string>
+    <string name="confirm_delete_request">Supprimer cette demande ?</string>
+    <string name="profile_role">Donneur &amp; Demandeur</string>
+    <string name="availability">Disponibilité</string>
+    <string name="edit_profile">Modifier mon profil</string>
+    <string name="my_requests">Mes demandes</string>
+    <string name="my_history">Mon historique</string>
+    <string name="settings">Paramètres</string>
+    <string name="help_support">Aide &amp; Support</string>
+    <string name="logout">Déconnexion</string>
+    <string name="history_cd">Historique</string>
+    <string name="logout_confirm">Voulez-vous vraiment vous déconnecter ?</string>
+    <string name="logout_btn">Se déconnecter</string>
+    <string name="no_requests_mine">Vous n\'avez publié aucune demande.</string>
+    <string name="no_donations">Aucun don enregistré pour le moment.</string>
+    <string name="err_names_required">Nom et prénom obligatoires</string>
+    <string name="err_photo_unreadable">Photo illisible</string>
+    <string name="profile_updated">Profil mis à jour ✓</string>
+    <string name="set_notifs_label">NOTIFICATIONS</string>
+    <string name="set_notifs">Activer les notifications</string>
+    <string name="set_new_req">Nouvelles demandes compatibles</string>
+    <string name="set_same_group">Seulement mon groupe exact</string>
+    <string name="set_privacy_label">CONFIDENTIALITÉ</string>
+    <string name="set_show_phone">Afficher mon numéro aux demandeurs</string>
+    <string name="set_appearance_label">APPARENCE</string>
+    <string name="set_dark">Mode sombre</string>
+    <string name="set_language_label">LANGUE</string>
+    <string name="set_language">Langue</string>
+    <string name="set_language_name">Français</string>
+    <string name="delete_account">Supprimer mon compte</string>
+    <string name="delete_account_msg">Votre profil, vos demandes et votre historique seront supprimés définitivement.</string>
+    <string name="help_info_don">Informations sur le don</string>
+    <string name="help_about">À propos de BloodLink</string>
+    <string name="help_contact">Nous contacter</string>
+    <string name="help_faq_label">QUESTIONS FRÉQUENTES</string>
+    <string name="help_support_label">CONTACTER LE SUPPORT</string>
+    <string name="subject">Objet</string>
+    <string name="or_email">ou écrire par e-mail</string>
+    <string name="terms">Conditions d\'utilisation</string>
+    <string name="privacy">Politique de confidentialité</string>
+    <string name="help_version">BloodLink • Version 1.0</string>
+    <string name="about_title">À propos</string>
+    <string name="about_version">Version 1.0</string>
+    <string name="about_text">BloodLink est une application qui met en relation les personnes qui ont besoin de sang et les donneurs prêts à aider, près de chez eux.\n\nPubliez une demande en quelques secondes en précisant le groupe sanguin, la quantité, le lieu et le degré d\'urgence. Les donneurs concernés sont prévenus et peuvent vous répondre directement.\n\nChaque utilisateur peut être à la fois donneur et demandeur, gérer sa disponibilité et suivre ses demandes et son historique de dons.\n\nNotre but : faciliter la recherche de donneurs et sauver des vies grâce à la solidarité de tous.</string>
+    <string name="contact_title">Contactez-nous</string>
+    <string name="contact_intro">Une question ? Écrivez-nous ou appelez-nous.</string>
+    <string name="contact_email_label">Adresse e-mail</string>
+    <string name="app_not_found">Application introuvable</string>
+    <string name="fill_subject_message">Remplissez l\'objet et le message</string>
+    <string name="support_sent">Message envoyé. Merci !</string>
+    <string name="support_mail_subject">Support BloodLink</string>
+    <string name="info_don_title">Informations sur le don</string>
+    <string name="terms_title">Conditions d\'utilisation</string>
+    <string name="terms_body">BloodLink met en relation donneurs et demandeurs de sang. L\'application ne remplace pas un avis médical. Les informations publiées doivent être exactes.</string>
+    <string name="privacy_title">Politique de confidentialité</string>
+    <string name="privacy_body">Vos données (nom, groupe sanguin, ville, téléphone) servent uniquement à vous mettre en relation. Vous pouvez les modifier ou supprimer votre compte à tout moment.</string>
+    <string-array name="faq_q">
+        <item>Qui peut donner du sang ?</item>
+        <item>Quel délai entre deux dons ?</item>
+        <item>Comment publier une demande ?</item>
+        <item>Comment devenir disponible ?</item>
+        <item>Mes données sont-elles protégées ?</item>
+    </string-array>
+    <string-array name="faq_a">
+        <item>Toute personne en bonne santé, âgée de 18 à 65 ans et pesant au moins 50 kg.</item>
+        <item>Il faut respecter un délai de quelques mois entre deux dons. Le délai exact est fixé par le centre de transfusion de votre wilaya.</item>
+        <item>Onglet « Demande » : choisissez le groupe sanguin, la quantité, le lieu et le degré d\'urgence, puis publiez.</item>
+        <item>Dans votre profil, activez l\'option « Disponibilité » pour apparaître dans la recherche de donneurs.</item>
+        <item>Oui. Vous pouvez masquer votre numéro dans Paramètres. Seul vous pouvez modifier vos informations.</item>
+    </string-array>
+    <string-array name="info_t">
+        <item>Conditions pour donner</item>
+        <item>Qui peut donner ?</item>
+        <item>Contre-indications</item>
+        <item>Durée du don</item>
+        <item>Après le don</item>
+        <item>Bienfaits du don</item>
+        <item>Important</item>
+    </string-array>
+    <string-array name="info_a">
+        <item>• Avoir entre 18 et 65 ans.\n• Peser au moins 50 kg.\n• Être en bonne santé le jour du don.\n• Se présenter avec une pièce d\'identité.\n• Avoir mangé et bu normalement avant le don.</item>
+        <item>Toute personne adulte en bonne santé, sans fièvre ni fatigue importante, qui répond aux conditions ci-dessus. Un entretien avec le médecin du centre confirme votre aptitude avant chaque don.</item>
+        <item>Temporaires : fièvre ou infection, traitement antibiotique en cours, grossesse et allaitement, chirurgie, tatouage ou piercing récents.\n\nDéfinitives : certaines maladies, notamment infectieuses ou chroniques graves. Dans tous les cas, c\'est le médecin du centre de transfusion qui décide.</item>
+        <item>Le prélèvement dure environ 10 minutes. Avec l\'accueil, l\'entretien médical et le repos après le don, comptez environ une heure en tout.</item>
+        <item>• Reposez-vous 10 à 15 minutes et prenez la collation proposée.\n• Buvez davantage d\'eau pendant la journée.\n• Évitez les efforts physiques intenses jusqu\'au lendemain.\n• Si vous vous sentez mal, allongez-vous et prévenez le personnel.</item>
+        <item>Un seul don peut aider plusieurs patients (accidents, interventions, maladies du sang, accouchements). Il s\'accompagne d\'un contrôle rapide (tension, hémoglobine) et c\'est avant tout un geste de solidarité.</item>
+        <item>Ces informations sont générales. Les règles exactes (âge, délai entre deux dons...) sont fixées par le centre de transfusion sanguine de votre wilaya.</item>
+    </string-array>
+</resources>

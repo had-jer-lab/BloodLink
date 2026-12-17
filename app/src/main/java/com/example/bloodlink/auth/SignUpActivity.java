@@ -24,7 +24,7 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 public class SignUpActivity extends AppCompatActivity {
-    private static final String[] GROUPS = {"Groupe sanguin", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"};
+    private String[] groups;   // 1er element = indication « Groupe sanguin » (dans la langue courante)
 
     private EditText etFirst, etLast, etEmail, etPhone, etCity, etPassword, etConfirm;
     private Spinner spBlood;
@@ -34,15 +34,17 @@ public class SignUpActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_signup);
+        groups = new String[]{getString(R.string.signup_group_hint), "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"};
 
-        ((TextView) findViewById(R.id.title)).setText("Créer un compte");   // titre de la barre bl_topbar
+        ((TextView) findViewById(R.id.title)).setText(getString(R.string.signup_title));   // titre de la barre bl_topbar
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
 
         etFirst = findViewById(R.id.etFirst);       errFirst = findViewById(R.id.errFirst);
         etLast = findViewById(R.id.etLast);         errLast = findViewById(R.id.errLast);
         etEmail = findViewById(R.id.etEmail);       errEmail = findViewById(R.id.errEmail);
         etPhone = findViewById(R.id.etPhone);       errPhone = findViewById(R.id.errPhone);
-        etCity = findViewById(R.id.etCity);         errCity = findViewById(R.id.errCity);
+        etCity = findViewById(R.id.etCity);
+        com.example.bloodlink.core.CityPicker.bind(etCity);         errCity = findViewById(R.id.errCity);
         spBlood = findViewById(R.id.spBlood);       errBlood = findViewById(R.id.errBlood);
         etPassword = findViewById(R.id.etPassword); errPassword = findViewById(R.id.errPassword);
         etConfirm = findViewById(R.id.etConfirm);   errConfirm = findViewById(R.id.errConfirm);
@@ -62,7 +64,7 @@ public class SignUpActivity extends AppCompatActivity {
 
     /** Liste des groupes : le 1er element est l'indication grisee (non selectionnable). */
     private void setupBloodSpinner() {
-        ArrayAdapter<String> ad = new ArrayAdapter<String>(this, R.layout.item_spinner, GROUPS) {
+        ArrayAdapter<String> ad = new ArrayAdapter<String>(this, R.layout.item_spinner, groups) {
             @Override public View getView(int pos, View v, ViewGroup p) {
                 TextView t = (TextView) super.getView(pos, v, p);
                 t.setTextColor(ContextCompat.getColor(getContext(), pos == 0 ? R.color.bl_gray : R.color.bl_text));
@@ -95,27 +97,27 @@ public class SignUpActivity extends AppCompatActivity {
         String confirm = etConfirm.getText().toString();
         boolean ok = true;
 
-        if (first.isEmpty()) { AuthUi.error(etFirst, errFirst, "Le prénom est obligatoire"); ok = false; }
-        else if (!AuthRules.isName(first)) { AuthUi.error(etFirst, errFirst, "Prénom invalide (lettres uniquement)"); ok = false; }
+        if (first.isEmpty()) { AuthUi.error(etFirst, errFirst, getString(R.string.err_first_required)); ok = false; }
+        else if (!AuthRules.isName(first)) { AuthUi.error(etFirst, errFirst, getString(R.string.err_first_invalid)); ok = false; }
 
-        if (last.isEmpty()) { AuthUi.error(etLast, errLast, "Le nom est obligatoire"); ok = false; }
-        else if (!AuthRules.isName(last)) { AuthUi.error(etLast, errLast, "Nom invalide (lettres uniquement)"); ok = false; }
+        if (last.isEmpty()) { AuthUi.error(etLast, errLast, getString(R.string.err_last_required)); ok = false; }
+        else if (!AuthRules.isName(last)) { AuthUi.error(etLast, errLast, getString(R.string.err_last_invalid)); ok = false; }
 
-        if (email.isEmpty()) { AuthUi.error(etEmail, errEmail, "L'email est obligatoire"); ok = false; }
-        else if (!AuthRules.isEmail(email)) { AuthUi.error(etEmail, errEmail, "Adresse email invalide (ex : nom@mail.com)"); ok = false; }
+        if (email.isEmpty()) { AuthUi.error(etEmail, errEmail, getString(R.string.err_email_required2)); ok = false; }
+        else if (!AuthRules.isEmail(email)) { AuthUi.error(etEmail, errEmail, getString(R.string.err_email_invalid2)); ok = false; }
 
-        if (phone.isEmpty()) { AuthUi.error(etPhone, errPhone, "Le numéro de téléphone est obligatoire"); ok = false; }
-        else if (!AuthRules.isPhone(phone)) { AuthUi.error(etPhone, errPhone, "Numéro invalide : 05, 06 ou 07 + 8 chiffres"); ok = false; }
+        if (phone.isEmpty()) { AuthUi.error(etPhone, errPhone, getString(R.string.err_phone_required)); ok = false; }
+        else if (!AuthRules.isPhone(phone)) { AuthUi.error(etPhone, errPhone, getString(R.string.err_phone_invalid)); ok = false; }
 
-        if (city.length() < 2) { AuthUi.error(etCity, errCity, "La ville est obligatoire"); ok = false; }
+        if (city.length() < 2) { AuthUi.error(etCity, errCity, getString(R.string.err_city_required)); ok = false; }
 
-        if (spBlood.getSelectedItemPosition() == 0) { AuthUi.error(spBlood, errBlood, "Choisissez votre groupe sanguin"); ok = false; }
+        if (spBlood.getSelectedItemPosition() == 0) { AuthUi.error(spBlood, errBlood, getString(R.string.err_blood_required)); ok = false; }
 
-        if (password.isEmpty()) { AuthUi.error(etPassword, errPassword, "Le mot de passe est obligatoire"); ok = false; }
-        else if (!AuthRules.isStrongPassword(password)) { AuthUi.error(etPassword, errPassword, "8 caractères min., avec au moins une lettre et un chiffre"); ok = false; }
+        if (password.isEmpty()) { AuthUi.error(etPassword, errPassword, getString(R.string.err_password_required2)); ok = false; }
+        else if (!AuthRules.isStrongPassword(password)) { AuthUi.error(etPassword, errPassword, getString(R.string.err_password_weak_rule)); ok = false; }
 
-        if (confirm.isEmpty()) { AuthUi.error(etConfirm, errConfirm, "Confirmez votre mot de passe"); ok = false; }
-        else if (!confirm.equals(password)) { AuthUi.error(etConfirm, errConfirm, "Les mots de passe ne correspondent pas"); ok = false; }
+        if (confirm.isEmpty()) { AuthUi.error(etConfirm, errConfirm, getString(R.string.err_confirm_required)); ok = false; }
+        else if (!confirm.equals(password)) { AuthUi.error(etConfirm, errConfirm, getString(R.string.err_password_mismatch)); ok = false; }
 
         if (!ok) return;
 
@@ -131,21 +133,21 @@ public class SignUpActivity extends AppCompatActivity {
         body.put("password", password);
         body.put("data", data);
 
-        AuthUi.setBusy(btnSignUp, true, "Créer mon compte", "Création...");
+        AuthUi.setBusy(btnSignUp, true, getString(R.string.signup_btn), getString(R.string.signup_busy));
         AuthClient.api().signUp(body).enqueue(new Callback<LoginResponse>() {
             @Override public void onResponse(Call<LoginResponse> c, Response<LoginResponse> r) {
-                AuthUi.setBusy(btnSignUp, false, "Créer mon compte", "Création...");
+                AuthUi.setBusy(btnSignUp, false, getString(R.string.signup_btn), getString(R.string.signup_busy));
                 if (r.isSuccessful()) {
                     LoginResponse b = r.body();
                     if (b != null && b.access_token != null && b.user != null) {
                         // confirmation d'email desactivee : le compte est deja connecte
                         SessionManager.save(SignUpActivity.this, b.access_token, b.refresh_token, b.user.id, b.user.email);
-                        Toast.makeText(SignUpActivity.this, "Compte créé avec succès", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(SignUpActivity.this, getString(R.string.signup_ok), Toast.LENGTH_SHORT).show();
                         AuthNavigation.openHome(SignUpActivity.this);
                     } else {
                         // confirmation d'email activee : pas de session tant que le lien n'est pas ouvert
                         Toast.makeText(SignUpActivity.this,
-                                "Compte créé. Confirmez votre email puis connectez-vous.", Toast.LENGTH_LONG).show();
+                                getString(R.string.signup_confirm_mail), Toast.LENGTH_LONG).show();
                         finish();   // retour a l'ecran de connexion
                     }
                     return;
@@ -153,20 +155,20 @@ public class SignUpActivity extends AppCompatActivity {
                 String code = AuthErrors.code(r);
                 String msg = AuthErrors.message(r).toLowerCase();
                 if (code.equals("user_already_exists") || code.equals("email_exists") || msg.contains("already registered")) {
-                    AuthUi.error(etEmail, errEmail, "Un compte existe déjà avec cet email");
+                    AuthUi.error(etEmail, errEmail, getString(R.string.err_email_exists));
                 } else if (code.equals("weak_password")) {
-                    AuthUi.error(etPassword, errPassword, "Mot de passe trop faible");
+                    AuthUi.error(etPassword, errPassword, getString(R.string.err_password_weak));
                 } else if (code.contains("rate_limit")) {
-                    Toast.makeText(SignUpActivity.this, "Trop de tentatives, réessayez dans quelques minutes", Toast.LENGTH_LONG).show();
+                    Toast.makeText(SignUpActivity.this, getString(R.string.err_rate_limit), Toast.LENGTH_LONG).show();
                 } else if (r.code() >= 500) {
-                    Toast.makeText(SignUpActivity.this, "Erreur serveur (" + r.code() + ") : vérifiez le trigger SQL de la table profiles", Toast.LENGTH_LONG).show();
+                    Toast.makeText(SignUpActivity.this, getString(R.string.err_server_signup, String.valueOf(r.code())), Toast.LENGTH_LONG).show();
                 } else {
-                    Toast.makeText(SignUpActivity.this, "Inscription impossible (" + r.code() + ")", Toast.LENGTH_LONG).show();
+                    Toast.makeText(SignUpActivity.this, getString(R.string.err_signup_failed, String.valueOf(r.code())), Toast.LENGTH_LONG).show();
                 }
             }
             @Override public void onFailure(Call<LoginResponse> c, Throwable t) {
-                AuthUi.setBusy(btnSignUp, false, "Créer mon compte", "Création...");
-                Toast.makeText(SignUpActivity.this, "Pas de connexion internet", Toast.LENGTH_LONG).show();
+                AuthUi.setBusy(btnSignUp, false, getString(R.string.signup_btn), getString(R.string.signup_busy));
+                Toast.makeText(SignUpActivity.this, getString(R.string.err_no_internet), Toast.LENGTH_LONG).show();
             }
         });
     }

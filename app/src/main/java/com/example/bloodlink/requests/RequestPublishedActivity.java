@@ -1,10 +1,12 @@
 package com.example.bloodlink.requests;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.bloodlink.MainActivity;
 import com.example.bloodlink.R;
 
 /** Écran "Demande publiée avec succès !" */
@@ -27,8 +29,10 @@ public class RequestPublishedActivity extends AppCompatActivity {
     }
 
     private void goHome() {
-        // Pour l'instant : retour à l'écran précédent (ProfileActivity pendant les tests).
-        // À l'intégration finale : remplacer par un Intent vers l'accueil de l'équipe.
+        Intent i = new Intent(this, MainActivity.class);
+        i.putExtra("tab", R.id.nav_home);
+        i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        startActivity(i);
         finish();
     }
 }

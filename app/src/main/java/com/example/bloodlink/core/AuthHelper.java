@@ -2,6 +2,8 @@ package com.example.bloodlink.core;
 
 import android.content.Context;
 
+import com.example.bloodlink.R;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -19,7 +21,7 @@ public class AuthHelper {
                 SessionManager.save(c, r.access_token, r.refresh_token, r.user.id, r.user.email);
                 cb.onSuccess(null);
             }
-            @Override public void onFail(String m) { cb.onFail("Email ou mot de passe incorrect."); }
+            @Override public void onFail(String m) { cb.onFail(c.getString(R.string.err_bad_credentials)); }
         });
     }
 

@@ -19,6 +19,15 @@ public interface SupabaseApi {
     @POST("auth/v1/signup")
     Call<LoginResponse> signUp(@Body Map<String, Object> body);  // {email, password, data:{...}}
 
+    @POST("auth/v1/recover")
+    Call<Void> recover(@Body Map<String, Object> body);
+
+    @POST("auth/v1/verify")
+    Call<LoginResponse> verifyCode(@Body Map<String, Object> body);
+
+    @retrofit2.http.PUT("auth/v1/user")
+    Call<Void> setPassword(@retrofit2.http.Header("Authorization") String bearer, @Body Map<String, Object> body);
+
     // ---- Profil
     @GET("rest/v1/profiles?select=*")
     Call<List<Profile>> getProfile(@Query("id") String idEq);
@@ -90,4 +99,18 @@ public interface SupabaseApi {
     // Donneurs interesses par MA demande (fonction SQL interested_donors) : corps {"p_request_id": "<uuid>"}
     @POST("rest/v1/rpc/interested_donors")
     Call<List<InterestedDonor>> interestedDonors(@Body Map<String, Object> body);
+
+    @POST("rest/v1/rpc/public_profile")
+    Call<List<InterestedDonor>> publicProfile(@Body Map<String, Object> body);   // {"p_user": "<uuid>"}
+
+    @POST("rest/v1/rpc/send_message")
+    Call<Void> sendMessage(@Body Map<String, Object> body);
+
+    // L'auteur accepte un donneur : {"p_request_id": "...", "p_donor_id": "..."} (fonction SQL accept_donor)
+    @POST("rest/v1/rpc/accept_donor")
+    Call<Void> acceptDonor(@Body Map<String, Object> body);
+
+    // L'auteur termine sa demande : enregistre les dons + remercie les donneurs acceptes (fonction SQL complete_request)
+    @POST("rest/v1/rpc/complete_request")
+    Call<Void> completeRequest(@Body Map<String, Object> body);   // {"p_request_id": "..."}
 }
