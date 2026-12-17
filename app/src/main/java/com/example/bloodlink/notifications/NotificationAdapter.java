@@ -49,7 +49,7 @@ public class NotificationAdapter extends RecyclerView.Adapter<NotificationAdapte
         boolean hasBody = n.body != null && !n.body.trim().isEmpty();
         h.body.setVisibility(hasBody ? View.VISIBLE : View.GONE);
         if (hasBody) h.body.setText(n.body);
-        h.time.setText(TimeUtils.ago(n.created_at));
+        h.time.setText(TimeUtils.ago(h.itemView.getContext(), n.created_at));
         h.dot.setVisibility(n.is_read ? View.INVISIBLE : View.VISIBLE);
         h.itemView.setAlpha(n.is_read ? 0.7f : 1f);
         h.itemView.setOnClickListener(v -> {
@@ -65,6 +65,7 @@ public class NotificationAdapter extends RecyclerView.Adapter<NotificationAdapte
         if ("demande".equals(type)) return R.drawable.ic_blood_drop;
         if ("interesse".equals(type)) return R.drawable.ic_person;
         if ("info".equals(type)) return R.drawable.ic_info;
+        if ("merci".equals(type)) return R.drawable.ic_history;
         return R.drawable.ic_bell;
     }
 }

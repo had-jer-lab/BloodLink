@@ -23,6 +23,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
 import com.example.bloodlink.R;
+import com.example.bloodlink.core.LocaleHelper;
 import com.example.bloodlink.core.SessionManager;
 import com.example.bloodlink.core.SupabaseConfig;
 import com.google.android.material.button.MaterialButton;
@@ -93,8 +94,7 @@ public class PublishRequestActivity extends AppCompatActivity {
     private Calendar deadline = null;     // date et heure limite choisies
     private boolean phoneVisible = true;  // false si l'utilisateur a désactivé "Afficher mon numéro"
 
-    private final SimpleDateFormat displayFormat =
-            new SimpleDateFormat("EEE d MMM yyyy 'à' HH:mm", Locale.FRANCE);
+    private SimpleDateFormat displayFormat;   // cree dans onCreate (depend de la langue)
 
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
@@ -124,6 +124,7 @@ public class PublishRequestActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_publish_request);
+        displayFormat = new SimpleDateFormat(getString(R.string.pub_date_fmt), LocaleHelper.locale(this));
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
 
@@ -186,7 +187,7 @@ public class PublishRequestActivity extends AppCompatActivity {
     // ------------------------------------------------------------------
 
     /** Groupes dont un donneur peut donner à une personne du groupe demandé. */
-    private static String compatibleDonors(String recipient) {
+    private String compatibleDonors(String recipient) {
         switch (recipient) {
             case "O-":  return "O-";
             case "O+":  return "O+, O-";
@@ -195,7 +196,7 @@ public class PublishRequestActivity extends AppCompatActivity {
             case "B-":  return "B-, O-";
             case "B+":  return "B+, B-, O+, O-";
             case "AB-": return "AB-, A-, B-, O-";
-            case "AB+": return "tous les groupes (A, B, AB, O)";
+            case "AB+": return getString(R.string.pub_compat_all);
             default:    return "";
         }
     }
@@ -203,7 +204,8 @@ public class PublishRequestActivity extends AppCompatActivity {
     private void updateCompatibility() {
         String group = text(groupInput);
         String donors = compatibleDonors(group);
-        groupLayout.setHelperText(donors.isEmpty() ? null : group + " peut recevoir de : " + donors);
+        groupLayout.setHelperText(donors.isEmpty() ? null
+                : getString(R.string.pub_compat, LocaleHelper.ltr(group), LocaleHelper.ltr(donors)));
     }
 
     // ------------------------------------------------------------------
@@ -229,7 +231,7 @@ public class PublishRequestActivity extends AppCompatActivity {
                 .build();
 
         MaterialDatePicker<Long> datePicker = MaterialDatePicker.Builder.datePicker()
-                .setTitleText("Besoin avant le")
+                .setTitleText(getString(R.string.pub_date_title))
                 .setSelection(utc.getTimeInMillis())
                 .setCalendarConstraints(constraints)
                 .build();
@@ -248,7 +250,7 @@ public class PublishRequestActivity extends AppCompatActivity {
                 .setTimeFormat(TimeFormat.CLOCK_24H)
                 .setHour(base.get(Calendar.HOUR_OF_DAY))
                 .setMinute(base.get(Calendar.MINUTE))
-                .setTitleText("Heure limite")
+                .setTitleText(getString(R.string.pub_time_title))
                 .build();
 
         timePicker.addOnPositiveButtonClickListener(v -> {
@@ -357,7 +359,7 @@ public class PublishRequestActivity extends AppCompatActivity {
                 if (isDestroyed()) return;
                 if (result == null) {
                     clearPrescription();
-                    showError("Image illisible. Choisissez une autre photo.");
+                    showError(getString(R.string.pub_err_unreadable));
                 } else {
                     ivPrescription.setImageBitmap(result);
                 }
@@ -479,7 +481,7 @@ public class PublishRequestActivity extends AppCompatActivity {
         boolean ok = true;
 
         if (hospital.isEmpty()) {
-            hospitalLayout.setError("Indiquez l'hôpital ou l'établissement");
+            hospitalLayout.setError(getString(R.string.pub_err_hospital));
             ok = false;
         } else {
             hospitalLayout.setError(null);
@@ -490,14 +492,14 @@ public class PublishRequestActivity extends AppCompatActivity {
             quantity = Integer.parseInt(text(quantityInput));
         } catch (NumberFormatException ignored) { }
         if (quantity < 1 || quantity > 20) {
-            quantityLayout.setError("Entre 1 et 20 poches");
+            quantityLayout.setError(getString(R.string.pub_err_quantity));
             ok = false;
         } else {
             quantityLayout.setError(null);
         }
 
         if (deadline == null || deadline.getTimeInMillis() <= System.currentTimeMillis()) {
-            deadlineLayout.setError("Choisissez une date et une heure à venir");
+            deadlineLayout.setError(getString(R.string.pub_err_deadline));
             ok = false;
         } else {
             deadlineLayout.setError(null);
@@ -505,12 +507,12 @@ public class PublishRequestActivity extends AppCompatActivity {
 
         String phone = "";
         if (phoneVisible) {
-            phone = text(phoneInput).replace(" ", "");
+            phone = com.example.bloodlink.auth.AuthRules.latinDigits(text(phoneInput)).replace(" ", "");
             if (phone.isEmpty()) {
-                phoneLayout.setError("Indiquez un numéro pour être joint");
+                phoneLayout.setError(getString(R.string.pub_err_phone_required));
                 ok = false;
             } else if (!phone.matches("^\\+?[0-9]{8,15}$")) {
-                phoneLayout.setError("Numéro invalide (8 à 15 chiffres)");
+                phoneLayout.setError(getString(R.string.pub_err_phone_invalid));
                 ok = false;
             } else {
                 phoneLayout.setError(null);
@@ -518,7 +520,7 @@ public class PublishRequestActivity extends AppCompatActivity {
         }
 
         if (group.isEmpty() || city.isEmpty()) {
-            showError("Choisissez un groupe sanguin et un lieu.");
+            showError(getString(R.string.pub_err_group_city));
             ok = false;
         }
         if (!ok) return;
@@ -527,7 +529,7 @@ public class PublishRequestActivity extends AppCompatActivity {
         final String token = accessToken();
         final String userId = currentUserId();
         if (token == null || token.isEmpty() || userId == null || userId.isEmpty()) {
-            showError("Session expirée. Reconnectez-vous.");
+            showError(getString(R.string.err_session_expired_dot));
             return;
         }
 
@@ -559,10 +561,10 @@ public class PublishRequestActivity extends AppCompatActivity {
                     if (uploadError == null) {
                         data.prescriptionPath = path;
                     } else {
-                        error = "Ordonnance non envoyée : " + uploadError;
+                        error = getString(R.string.pub_err_rx_upload, uploadError);
                     }
                 } catch (IOException e) {
-                    error = "Impossible de lire la photo de l'ordonnance.";
+                    error = getString(R.string.pub_err_rx_read);
                 }
             }
 
@@ -612,7 +614,7 @@ public class PublishRequestActivity extends AppCompatActivity {
             if (code >= 200 && code < 300) return null;
             return errorFromResponse(code, readAll(conn.getErrorStream()));
         } catch (IOException e) {
-            return "Pas de connexion Internet. Vérifiez votre réseau.";
+            return getString(R.string.err_no_internet_check);
         } finally {
             if (conn != null) conn.disconnect();
         }
@@ -658,24 +660,24 @@ public class PublishRequestActivity extends AppCompatActivity {
 
             return errorFromResponse(code, readAll(conn.getErrorStream()));
         } catch (IOException e) {
-            return "Pas de connexion Internet. Vérifiez votre réseau.";
+            return getString(R.string.err_no_internet_check);
         } catch (JSONException e) {
-            return "Erreur interne : " + e.getMessage();
+            return getString(R.string.err_internal, e.getMessage());
         } finally {
             if (conn != null) conn.disconnect();
         }
     }
 
     private String errorFromResponse(int code, String raw) {
-        if (code == 401) return "Session expirée. Reconnectez-vous.";
+        if (code == 401) return getString(R.string.err_session_expired_dot);
         String msg = raw;
         try {
             msg = new JSONObject(raw).optString("message", raw);
         } catch (JSONException ignored) { }
         if (code == 403 || raw.contains("42501")) {
-            return "Action refusée par Supabase (règle RLS) : " + msg;
+            return getString(R.string.err_rls, msg);
         }
-        return "Erreur " + code + " : " + msg;
+        return getString(R.string.err_generic_code, String.valueOf(code), msg);
     }
 
     private static String readAll(InputStream in) throws IOException {

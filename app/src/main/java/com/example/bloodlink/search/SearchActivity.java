@@ -50,7 +50,7 @@ public class SearchActivity extends AppCompatActivity {
         final View searchContent = findViewById(R.id.searchContent);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(bars.left, 0, bars.right, bars.bottom);   // meme regle que MainActivity
+            v.setPadding(bars.left, 0, bars.right, 0);   // meme regle que MainActivity
             searchContent.setPadding(0, bars.top, 0, 0);           // ici le haut est gere par l'ecran lui-meme
             return insets;
         });
@@ -69,7 +69,7 @@ public class SearchActivity extends AppCompatActivity {
         ColorStateList bg = ContextCompat.getColorStateList(this, R.color.chip_bg);
         for (String g : groups) {
             Chip chip = new Chip(this);
-            chip.setText(g);
+            chip.setText(g.equals("Tous") ? getString(R.string.all) : g);   // "Tous" reste la cle interne du filtre
             chip.setCheckable(true);
             chip.setChecked(g.equals("Tous"));
             chip.setChipBackgroundColor(bg);
@@ -152,7 +152,7 @@ public class SearchActivity extends AppCompatActivity {
                     list.add(d);
                 }
             } catch (Exception e) {
-                error = "Connexion impossible";
+                error = getString(R.string.err_connection);
             }
 
             final String err = error;
@@ -173,7 +173,7 @@ public class SearchActivity extends AppCompatActivity {
             conn.setConnectTimeout(15000);
             conn.setReadTimeout(15000);
             conn.setRequestProperty("apikey", ANON_KEY);
-            conn.setRequestProperty("Authorization", "Bearer " + ANON_KEY);
+            conn.setRequestProperty("Authorization", "Bearer " + com.example.bloodlink.core.SessionManager.getToken(this));
 
             int code = conn.getResponseCode();
             if (code != 200) throw new Exception("HTTP " + code);

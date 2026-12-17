@@ -12,7 +12,7 @@
     <ImageView
         android:layout_width="140dp"
         android:layout_height="160dp"
-        android:contentDescription="Demande publiée"
+        android:contentDescription="@string/req_published_cd"
         android:src="@drawable/ic_pub_success" />
 
     <TextView
@@ -20,7 +20,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:gravity="center"
-        android:text="Demande publiée\navec succès !"
+        android:text="@string/req_published_title"
         android:textColor="@color/pub_red_dark"
         android:textSize="26sp"
         android:textStyle="bold" />
@@ -31,15 +31,17 @@
         android:layout_marginTop="10dp"
         android:layout_marginBottom="28dp"
         android:gravity="center"
-        android:text="Les donneurs concernés\nseront notifiés bientôt."
+        android:text="@string/req_published_sub"
         android:textColor="@color/pub_muted"
         android:textSize="16sp" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnHome"
         android:layout_width="match_parent"
-        android:layout_height="58dp"
-        android:text="Retour à l'accueil"
+        android:layout_height="56dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+        android:text="@string/back_home"
         android:textAllCaps="false"
         android:textSize="16sp"
         android:textStyle="bold"

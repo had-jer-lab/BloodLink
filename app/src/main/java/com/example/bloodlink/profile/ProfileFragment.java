@@ -76,7 +76,7 @@ public class ProfileFragment extends Fragment {
     }
 
     private void bind(Profile p) {
-        tvName.setText(p.fullName());
+        tvName.setText(p.fullName(requireContext()));
         tvInitials.setText(p.initials());
         tvBlood.setText(p.blood_group == null ? "—" : p.blood_group);
         if (p.avatar_url != null && !p.avatar_url.isEmpty()) {
@@ -103,9 +103,9 @@ public class ProfileFragment extends Fragment {
 
     private void confirmLogout() {
         new AlertDialog.Builder(requireContext())
-                .setTitle("Déconnexion").setMessage("Voulez-vous vraiment vous déconnecter ?")
-                .setNegativeButton("Annuler", null)
-                .setPositiveButton("Se déconnecter", (d, w) -> {
+                .setTitle(getString(R.string.logout)).setMessage(getString(R.string.logout_confirm))
+                .setNegativeButton(getString(R.string.cancel), null)
+                .setPositiveButton(getString(R.string.logout_btn), (d, w) -> {
                     SessionManager.clear(requireContext());
                     // >>> REMPLACER par l'Activity de connexion de ton collegue :
                     Intent i = new Intent(requireContext(), com.example.bloodlink.auth.LoginActivity.class);

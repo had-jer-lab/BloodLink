@@ -15,7 +15,7 @@ public class ContactActivity extends AppCompatActivity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         setContentView(R.layout.activity_contact);
-        ((TextView) findViewById(R.id.title)).setText("Contactez-nous");
+        ((TextView) findViewById(R.id.title)).setText(getString(R.string.contact_title));
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
 
         final String phone = getString(R.string.bl_contact_phone);
@@ -31,6 +31,6 @@ public class ContactActivity extends AppCompatActivity {
 
     private void start(Intent i) {
         try { startActivity(i); }
-        catch (Exception e) { Toast.makeText(this, "Application introuvable", Toast.LENGTH_SHORT).show(); }
+        catch (Exception e) { Toast.makeText(this, getString(R.string.app_not_found), Toast.LENGTH_SHORT).show(); }
     }
 }

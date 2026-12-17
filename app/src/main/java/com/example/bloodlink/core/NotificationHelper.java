@@ -25,7 +25,7 @@ public final class NotificationHelper {
     public static void createChannel(Context c) {
         if (Build.VERSION.SDK_INT >= 26) {
             NotificationChannel ch = new NotificationChannel(
-                    CHANNEL, "Demandes de sang", NotificationManager.IMPORTANCE_HIGH);
+                    CHANNEL, LocaleHelper.localized(c).getString(R.string.channel_name), NotificationManager.IMPORTANCE_HIGH);
             c.getSystemService(NotificationManager.class).createNotificationChannel(ch);
         }
     }
@@ -44,7 +44,12 @@ public final class NotificationHelper {
                 .setSmallIcon(R.drawable.ic_bell)
                 .setContentTitle(title)
                 .setContentText(text)
-                .setAutoCancel(true);
+                .setAutoCancel(true)
+                .setContentIntent(android.app.PendingIntent.getActivity(c, 0,
+                        new android.content.Intent(c, com.example.bloodlink.MainActivity.class)
+                                .putExtra("tab", R.id.nav_notifications)
+                                .addFlags(android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP),
+                        android.app.PendingIntent.FLAG_IMMUTABLE | android.app.PendingIntent.FLAG_UPDATE_CURRENT));
         NotificationManagerCompat.from(c).notify(id, b.build());
     }
 }

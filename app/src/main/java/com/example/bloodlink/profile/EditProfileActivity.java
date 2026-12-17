@@ -61,6 +61,7 @@ public class EditProfileActivity extends AppCompatActivity {
         etLast = findViewById(R.id.etLast);
         etPhone = findViewById(R.id.etPhone);
         etCity = findViewById(R.id.etCity);
+        com.example.bloodlink.core.CityPicker.bind(etCity);
         spBlood = findViewById(R.id.spBlood);
         ivAvatar = findViewById(R.id.ivAvatar);
         tvInitials = findViewById(R.id.tvInitials);
@@ -100,7 +101,7 @@ public class EditProfileActivity extends AppCompatActivity {
         String first = etFirst.getText().toString().trim();
         String last = etLast.getText().toString().trim();
         if (first.isEmpty() || last.isEmpty()) {
-            Toast.makeText(this, "Nom et prénom obligatoires", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.err_names_required), Toast.LENGTH_SHORT).show();
             return;
         }
         tvSave.setEnabled(false);
@@ -114,7 +115,7 @@ public class EditProfileActivity extends AppCompatActivity {
         if (newPhoto == null) { patch(body); return; }
 
         byte[] jpg = compress(newPhoto);
-        if (jpg == null) { tvSave.setEnabled(true); Toast.makeText(this, "Photo illisible", Toast.LENGTH_SHORT).show(); return; }
+        if (jpg == null) { tvSave.setEnabled(true); Toast.makeText(this, getString(R.string.err_photo_unreadable), Toast.LENGTH_SHORT).show(); return; }
         RequestBody rb = RequestBody.create(jpg, MediaType.parse("image/jpeg"));
         SupabaseClient.api(this).uploadAvatar(uid + "/avatar.jpg", rb).enqueue(new ApiCallback<Void>(this) {
             @Override public void onSuccess(Void x) {
@@ -129,7 +130,7 @@ public class EditProfileActivity extends AppCompatActivity {
     private void patch(Map<String, Object> body) {
         SupabaseClient.api(this).updateProfile("eq." + uid, body).enqueue(new ApiCallback<Void>(this) {
             @Override public void onSuccess(Void x) {
-                Toast.makeText(EditProfileActivity.this, "Profil mis à jour ✓", Toast.LENGTH_SHORT).show();
+                Toast.makeText(EditProfileActivity.this, getString(R.string.profile_updated), Toast.LENGTH_SHORT).show();
                 finish();
             }
             @Override public void onFail(String m) { tvSave.setEnabled(true); super.onFail(m); }

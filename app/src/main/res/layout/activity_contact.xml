@@ -4,7 +4,7 @@
     android:orientation="vertical" android:background="@color/bl_bg">
     <include layout="@layout/bl_topbar"/>
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:padding="24dp" android:text="Une question ? Écrivez-nous ou appelez-nous."
+        android:padding="24dp" android:text="@string/contact_intro"
         android:textColor="@color/bl_gray" android:textSize="15sp"/>
     <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/bl_line"/>
 
@@ -14,8 +14,8 @@
         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
             android:orientation="vertical" android:layout_marginStart="18dp">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Téléphone" android:textColor="@color/bl_gray" android:textSize="13sp"/>
-            <TextView android:id="@+id/tvPhone" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/phone" android:textColor="@color/bl_gray" android:textSize="13sp"/>
+            <TextView android:id="@+id/tvPhone" android:textDirection="ltr" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:textColor="@color/bl_text" android:textSize="18sp" android:textStyle="bold"/>
         </LinearLayout>
         <ImageView style="@style/BL.Chevron"/>
@@ -28,8 +28,8 @@
         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
             android:orientation="vertical" android:layout_marginStart="18dp">
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="Adresse e-mail" android:textColor="@color/bl_gray" android:textSize="13sp"/>
-            <TextView android:id="@+id/tvMail" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/contact_email_label" android:textColor="@color/bl_gray" android:textSize="13sp"/>
+            <TextView android:id="@+id/tvMail" android:textDirection="ltr" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:textColor="@color/bl_text" android:textSize="17sp" android:textStyle="bold"/>
         </LinearLayout>
         <ImageView style="@style/BL.Chevron"/>

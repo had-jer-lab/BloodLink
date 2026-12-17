@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">رجوع</string>
+    <string name="ok">حسنًا</string>
+    <string name="cancel">إلغاء</string>
+    <string name="close">إغلاق</string>
+    <string name="save">حفظ</string>
+    <string name="send">إرسال</string>
+    <string name="no">لا</string>
+    <string name="remove">إزالة</string>
+    <string name="confirm">تأكيد</string>
+    <string name="loading">جارٍ التحميل...</string>
+    <string name="email">البريد الإلكتروني</string>
+    <string name="phone">الهاتف</string>
+    <string name="password">كلمة المرور</string>
+    <string name="first_name">الاسم</string>
+    <string name="last_name">اللقب</string>
+    <string name="blood_group">فصيلة الدم</string>
+    <string name="city_label">المدينة / المكان</string>
+    <string name="city">المدينة</string>
+    <string name="change_photo">تغيير الصورة</string>
+    <string name="edit_photo">تعديل الصورة</string>
+    <string name="show_password">إظهار كلمة المرور</string>
+    <string name="notifications">الإشعارات</string>
+    <string name="all">الكل</string>
+    <string name="unknown_user">مستخدم</string>
+    <string name="unknown_donor">متبرع</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_search">بحث</string>
+    <string name="nav_publish">نشر</string>
+    <string name="nav_alerts">التنبيهات</string>
+    <string name="nav_profile">الملف</string>
+    <string name="home_hello">مرحبًا %1$s 👋</string>
+    <string name="home_hello_default">مرحبًا 👋</string>
+    <string name="home_tagline">معًا نصنع الفرق</string>
+    <string name="home_banner">التبرع بالدم،&#10;هو منح الحياة ♡</string>
+    <string name="tile_search">البحث عن متبرعين</string>
+    <string name="publish_title">نشر طلب</string>
+    <string name="tile_notifs">إشعاراتي</string>
+    <string name="tile_profile">ملفي الشخصي</string>
+    <string name="latest_requests">آخر الطلبات</string>
+    <string name="see_all">عرض الكل ‹</string>
+    <string name="no_requests">لا توجد طلبات حاليًا</string>
+    <string name="err_load_requests">تعذّر تحميل الطلبات</string>
+    <string name="coming_soon">قريبًا</string>
+    <string name="login_title">تسجيل الدخول</string>
+    <string name="login_sub">سجّل الدخول للمتابعة</string>
+    <string name="forgot">نسيت كلمة المرور؟</string>
+    <string name="login_btn">دخول</string>
+    <string name="login_busy">جارٍ الدخول...</string>
+    <string name="no_account">"ليس لديك حساب؟ "</string>
+    <string name="signup_link">أنشئ حسابًا</string>
+    <string name="signup_title">إنشاء حساب</string>
+    <string name="signup_sub">انضم إلى مجتمع المتبرعين</string>
+    <string name="confirm_password">تأكيد كلمة المرور</string>
+    <string name="signup_btn">إنشاء حسابي</string>
+    <string name="signup_busy">جارٍ الإنشاء...</string>
+    <string name="have_account">"لديك حساب بالفعل؟ "</string>
+    <string name="login_link">سجّل الدخول</string>
+    <string name="splash_tagline">تبرّع • تواصل • أنقذ</string>
+    <string name="lang_switch_to">Français</string>
+    <string name="password_hint_min">8 أحرف على الأقل</string>
+    <string name="signup_group_hint">فصيلة الدم</string>
+    <string name="err_email_required">أدخل بريدك الإلكتروني</string>
+    <string name="err_email_invalid">عنوان بريد إلكتروني غير صالح</string>
+    <string name="err_password_required">أدخل كلمة المرور</string>
+    <string name="err_email_not_confirmed">البريد الإلكتروني غير مؤكَّد: افتح الرابط المرسل إليك</string>
+    <string name="err_bad_credentials">البريد الإلكتروني أو كلمة المرور غير صحيحة</string>
+    <string name="err_server">خطأ في الخادم (%1$s)</string>
+    <string name="err_no_internet">لا يوجد اتصال بالإنترنت</string>
+    <string name="err_session_expired">انتهت الجلسة، أعد تسجيل الدخول</string>
+    <string name="err_first_required">الاسم إجباري</string>
+    <string name="err_first_invalid">اسم غير صالح (حروف فقط)</string>
+    <string name="err_last_required">اللقب إجباري</string>
+    <string name="err_last_invalid">لقب غير صالح (حروف فقط)</string>
+    <string name="err_email_required2">البريد الإلكتروني إجباري</string>
+    <string name="err_email_invalid2">عنوان بريد غير صالح (مثال: nom@mail.com)</string>
+    <string name="err_phone_required">رقم الهاتف إجباري</string>
+    <string name="err_phone_invalid">رقم غير صالح: 05 أو 06 أو 07 + 8 أرقام</string>
+    <string name="err_city_required">المدينة إجبارية</string>
+    <string name="err_blood_required">اختر فصيلة دمك</string>
+    <string name="err_password_required2">كلمة المرور إجبارية</string>
+    <string name="err_password_weak_rule">8 أحرف على الأقل، مع حرف ورقم على الأقل</string>
+    <string name="err_confirm_required">أكّد كلمة المرور</string>
+    <string name="err_password_mismatch">كلمتا المرور غير متطابقتين</string>
+    <string name="signup_ok">تم إنشاء الحساب بنجاح</string>
+    <string name="signup_confirm_mail">تم إنشاء الحساب. أكّد بريدك الإلكتروني ثم سجّل الدخول.</string>
+    <string name="err_email_exists">يوجد حساب بهذا البريد الإلكتروني بالفعل</string>
+    <string name="err_password_weak">كلمة المرور ضعيفة جدًا</string>
+    <string name="err_rate_limit">محاولات كثيرة، أعد المحاولة بعد بضع دقائق</string>
+    <string name="err_server_signup">خطأ في الخادم (%1$s): تحقّق من trigger جدول profiles</string>
+    <string name="err_signup_failed">تعذّر إنشاء الحساب (%1$s)</string>
+    <string name="fp_title">نسيت كلمة المرور</string>
+    <string name="fp_send_code">إرسال الرمز</string>
+    <string name="fp_code_hint">الرمز المستلم عبر البريد الإلكتروني</string>
+    <string name="fp_new_hint">كلمة المرور الجديدة (8 أحرف على الأقل)</string>
+    <string name="fp_new_title">كلمة مرور جديدة</string>
+    <string name="fp_validate">تأكيد</string>
+    <string name="fp_min8">8 أحرف على الأقل</string>
+    <string name="fp_changed">تم تغيير كلمة المرور. سجّل الدخول.</string>
+    <string name="fp_bad_code">الرمز غير صالح أو منتهي الصلاحية</string>
+    <string name="cp_intro">لأمانك، أدخل أولًا كلمة المرور الحالية.</string>
+    <string name="current_password">كلمة المرور الحالية</string>
+    <string name="new_password">كلمة المرور الجديدة</string>
+    <string name="confirm_new_password">تأكيد كلمة المرور الجديدة</string>
+    <string name="change_password">تغيير كلمة المرور</string>
+    <string name="cp_checking">جارٍ التحقق...</string>
+    <string name="cp_err_current">أدخل كلمة المرور الحالية</string>
+    <string name="cp_err_new">أدخل كلمة مرور جديدة</string>
+    <string name="cp_err_same">يجب أن تختلف كلمة المرور الجديدة عن القديمة</string>
+    <string name="cp_err_confirm">أكّد كلمة المرور الجديدة</string>
+    <string name="cp_err_wrong_current">كلمة المرور الحالية غير صحيحة</string>
+    <string name="cp_changed">تم تغيير كلمة المرور</string>
+    <string name="cp_failed">تعذّر التعديل (%1$s)</string>
+    <string name="search_title">البحث عن متبرعين</string>
+    <string name="search_hint">ابحث بفصيلة الدم...</string>
+    <string name="filters">تصفية</string>
+    <string name="available">متاح</string>
+    <string name="err_connection">تعذّر الاتصال</string>
+    <string name="pub_group_hint">فصيلة الدم المطلوبة *</string>
+    <string name="pub_hospital_hint">المستشفى / المؤسسة *</string>
+    <string name="pub_quantity_hint">الكمية (بالأكياس) *</string>
+    <string name="pub_place_hint">المكان *</string>
+    <string name="pub_deadline_hint">مطلوب قبل *</string>
+    <string name="pub_phone_hint">هاتف الاتصال *</string>
+    <string name="pub_phone_hidden">رقمك مخفي (الإعدادات > إظهار رقمي). سيتواصل معك المتبرعون عبر التطبيق.</string>
+    <string name="pub_urgency">درجة الاستعجال</string>
+    <string name="urgency_normal">عادي</string>
+    <string name="urgency_urgent">مستعجل</string>
+    <string name="urgency_very_urgent">مستعجل جدًا</string>
+    <string name="pub_message_hint">رسالة (اختياري)</string>
+    <string name="pub_rx_title">وصفة طبية (اختياري)</string>
+    <string name="pub_rx_help">صورة الوصفة تساعد المتبرعين على التحقق من الطلب. لا يراها إلا المستخدمون المسجّلون.</string>
+    <string name="pub_rx_add">إضافة صورة الوصفة</string>
+    <string name="pub_rx_photo">صورة الوصفة</string>
+    <string name="pub_submit">نشر الطلب</string>
+    <string name="pub_compat">%1$s يمكنه استقبال الدم من: %2$s</string>
+    <string name="pub_compat_all">جميع الفصائل (A, B, AB, O)</string>
+    <string name="pub_date_fmt">EEE d MMM yyyy \'على الساعة\' HH:mm</string>
+    <string name="pub_date_title">مطلوب قبل</string>
+    <string name="pub_time_title">الساعة المحددة</string>
+    <string name="pub_err_unreadable">الصورة غير قابلة للقراءة. اختر صورة أخرى.</string>
+    <string name="pub_err_hospital">أدخل المستشفى أو المؤسسة</string>
+    <string name="pub_err_quantity">من 1 إلى 20 كيسًا</string>
+    <string name="pub_err_deadline">اختر تاريخًا وساعة قادمين</string>
+    <string name="pub_err_phone_required">أدخل رقمًا للتواصل معك</string>
+    <string name="pub_err_phone_invalid">رقم غير صالح (من 8 إلى 15 رقمًا)</string>
+    <string name="pub_err_group_city">اختر فصيلة الدم والمكان.</string>
+    <string name="err_session_expired_dot">انتهت الجلسة. أعد تسجيل الدخول.</string>
+    <string name="pub_err_rx_upload">لم يتم إرسال الوصفة: %1$s</string>
+    <string name="pub_err_rx_read">تعذّرت قراءة صورة الوصفة.</string>
+    <string name="err_no_internet_check">لا يوجد اتصال بالإنترنت. تحقّق من الشبكة.</string>
+    <string name="err_internal">خطأ داخلي: %1$s</string>
+    <string name="err_rls">تم رفض العملية من Supabase (قاعدة RLS): %1$s</string>
+    <string name="err_generic_code">خطأ %1$s: %2$s</string>
+    <string name="req_published_cd">تم نشر الطلب</string>
+    <string name="req_published_title">تم نشر الطلب\nبنجاح!</string>
+    <string name="req_published_sub">سيتم إشعار المتبرعين المعنيين\nقريبًا.</string>
+    <string name="back_home">العودة إلى الرئيسية</string>
+    <string name="mark_all_read">تحديد الكل كمقروء</string>
+    <string name="no_notifications">لا توجد إشعارات حاليًا</string>
+    <string name="err_load_notifs">تعذّر تحميل الإشعارات</string>
+    <string name="request_gone">هذا الطلب لم يعد موجودًا.</string>
+    <string name="channel_name">طلبات الدم</string>
+    <string name="time_now">الآن</string>
+    <string name="time_min">منذ %1$s د</string>
+    <string name="time_hour">منذ %1$s سا</string>
+    <string name="time_yesterday">أمس</string>
+    <string name="time_days">منذ %1$s يوم</string>
+    <string name="req_group">الفصيلة: %1$s</string>
+    <string name="req_place">المكان: %1$s%2$s • %3$s كيس</string>
+    <string name="req_before">قبل %1$s</string>
+    <string name="status_pending">قيد الانتظار</string>
+    <string name="status_accepted">مقبول</string>
+    <string name="status_done">مكتمل</string>
+    <string name="status_cancelled">ملغى</string>
+    <string name="status_deleted">محذوف</string>
+    <string name="status_expired">منتهية</string>
+    <string name="don_received">تبرّع مستلَم • %1$s</string>
+    <string name="don_given">لقد تبرعت • %1$s</string>
+    <string name="act_interested">المتبرعون المهتمون</string>
+    <string name="act_im_interested">أنا مهتم</string>
+    <string name="act_view_requester">عرض ملف صاحب الطلب</string>
+    <string name="act_view_map">عرض المكان على الخريطة</string>
+    <string name="act_call_requester">الاتصال بصاحب الطلب</string>
+    <string name="act_complete">تحديد كمكتمل</string>
+    <string name="act_cancel_request">إلغاء الطلب</string>
+    <string name="act_delete">حذف</string>
+    <string name="act_delete_request">حذف الطلب</string>
+    <string name="act_accept">قبول</string>
+    <string name="act_call">اتصال</string>
+    <string name="act_message">إرسال رسالة</string>
+    <string name="act_view_city">عرض مدينته على الخريطة</string>
+    <string name="act_request_options">خيارات الطلب</string>
+    <string name="act_dialog_title">الفصيلة %1$s • %2$s</string>
+    <string name="no_interested">لا يوجد متبرعون مهتمون حاليًا.</string>
+    <string name="donor_accepted_tag">" • ✔ مقبول"</string>
+    <string name="donor_unavailable_tag">" • غير متاح"</string>
+    <string name="donor_available_tag">" • متاح"</string>
+    <string name="profile_unavailable">الملف الشخصي غير متاح.</string>
+    <string name="card_blood">\nفصيلة الدم: %1$s</string>
+    <string name="card_city">\nالمدينة: %1$s</string>
+    <string name="card_phone">\nالهاتف: %1$s</string>
+    <string name="card_phone_hidden">غير مشارَك</string>
+    <string name="your_message">رسالتك</string>
+    <string name="msg_sent">تم إرسال الرسالة.</string>
+    <string name="donor_accepted_toast">تم قبول المتبرع وتم إشعاره.</string>
+    <string name="confirm_complete_msg">تحديد هذا الطلب كمكتمل؟ سيتلقى المتبرعون (المقبولون، وإلا المهتمون) رسالة شكر وسيُضاف تبرّع إلى سجلهم.</string>
+    <string name="btn_complete">إنهاء</string>
+    <string name="request_completed">اكتمل الطلب. شكرًا لك!</string>
+    <string name="interest_thanks">شكرًا لك! تم إعلام صاحب الطلب.</string>
+    <string name="interest_already">لقد أجبت على هذا الطلب من قبل.</string>
+    <string name="cant_open_dialer">تعذّر فتح تطبيق الاتصال</string>
+    <string name="no_map_app">لا يوجد تطبيق خرائط</string>
+    <string name="confirm_delete_request">حذف هذا الطلب؟</string>
+    <string name="profile_role">متبرع وطالب</string>
+    <string name="availability">التوفر</string>
+    <string name="edit_profile">تعديل ملفي الشخصي</string>
+    <string name="my_requests">طلباتي</string>
+    <string name="my_history">سجل تبرعاتي</string>
+    <string name="settings">الإعدادات</string>
+    <string name="help_support">المساعدة والدعم</string>
+    <string name="logout">تسجيل الخروج</string>
+    <string name="history_cd">السجل</string>
+    <string name="logout_confirm">هل تريد فعلًا تسجيل الخروج؟</string>
+    <string name="logout_btn">تسجيل الخروج</string>
+    <string name="no_requests_mine">لم تنشر أي طلب.</string>
+    <string name="no_donations">لا يوجد أي تبرّع مسجّل حاليًا.</string>
+    <string name="err_names_required">الاسم واللقب إجباريان</string>
+    <string name="err_photo_unreadable">الصورة غير قابلة للقراءة</string>
+    <string name="profile_updated">تم تحديث الملف الشخصي ✓</string>
+    <string name="set_notifs_label">الإشعارات</string>
+    <string name="set_notifs">تفعيل الإشعارات</string>
+    <string name="set_new_req">الطلبات الجديدة المتوافقة</string>
+    <string name="set_same_group">فصيلة دمي بالضبط فقط</string>
+    <string name="set_privacy_label">الخصوصية</string>
+    <string name="set_show_phone">إظهار رقمي لطالبي الدم</string>
+    <string name="set_appearance_label">المظهر</string>
+    <string name="set_dark">الوضع الداكن</string>
+    <string name="set_language_label">اللغة</string>
+    <string name="set_language">اللغة</string>
+    <string name="set_language_name">العربية</string>
+    <string name="delete_account">حذف حسابي</string>
+    <string name="delete_account_msg">سيتم حذف ملفك الشخصي وطلباتك وسجلك نهائيًا.</string>
+    <string name="help_info_don">معلومات حول التبرع</string>
+    <string name="help_about">حول BloodLink</string>
+    <string name="help_contact">اتصل بنا</string>
+    <string name="help_faq_label">الأسئلة الشائعة</string>
+    <string name="help_support_label">التواصل مع الدعم</string>
+    <string name="subject">الموضوع</string>
+    <string name="or_email">أو راسلنا عبر البريد الإلكتروني</string>
+    <string name="terms">شروط الاستخدام</string>
+    <string name="privacy">سياسة الخصوصية</string>
+    <string name="help_version">BloodLink • الإصدار 1.0</string>
+    <string name="about_title">حول التطبيق</string>
+    <string name="about_version">الإصدار 1.0</string>
+    <string name="about_text">BloodLink تطبيق يربط بين المحتاجين إلى الدم والمتبرعين المستعدين للمساعدة بالقرب منهم.\n\nانشر طلبًا في ثوانٍ مع تحديد فصيلة الدم والكمية والمكان ودرجة الاستعجال. يتم إشعار المتبرعين المعنيين ويمكنهم الرد عليك مباشرة.\n\nيمكن لكل مستخدم أن يكون متبرعًا وطالبًا في الوقت نفسه، وأن يدير توفره ويتابع طلباته وسجل تبرعاته.\n\nهدفنا: تسهيل البحث عن المتبرعين وإنقاذ الأرواح بفضل تضامن الجميع.</string>
+    <string name="contact_title">اتصل بنا</string>
+    <string name="contact_intro">لديك سؤال؟ راسلنا أو اتصل بنا.</string>
+    <string name="contact_email_label">عنوان البريد الإلكتروني</string>
+    <string name="app_not_found">التطبيق غير موجود</string>
+    <string name="fill_subject_message">املأ الموضوع والرسالة</string>
+    <string name="support_sent">تم إرسال الرسالة. شكرًا لك!</string>
+    <string name="support_mail_subject">دعم BloodLink</string>
+    <string name="info_don_title">معلومات حول التبرع</string>
+    <string name="terms_title">شروط الاستخدام</string>
+    <string name="terms_body">يربط BloodLink بين المتبرعين وطالبي الدم. التطبيق لا يغني عن الاستشارة الطبية. يجب أن تكون المعلومات المنشورة صحيحة.</string>
+    <string name="privacy_title">سياسة الخصوصية</string>
+    <string name="privacy_body">تُستخدم بياناتك (الاسم، فصيلة الدم، المدينة، الهاتف) فقط للربط بينك وبين الآخرين. يمكنك تعديلها أو حذف حسابك في أي وقت.</string>
+    <string-array name="faq_q">
+        <item>من يمكنه التبرع بالدم؟</item>
+        <item>ما المدة الفاصلة بين تبرعين؟</item>
+        <item>كيف أنشر طلبًا؟</item>
+        <item>كيف أصبح متاحًا؟</item>
+        <item>هل بياناتي محمية؟</item>
+    </string-array>
+    <string-array name="faq_a">
+        <item>كل شخص بصحة جيدة، يتراوح عمره بين 18 و65 سنة ولا يقل وزنه عن 50 كلغ.</item>
+        <item>يجب احترام مدة بضعة أشهر بين تبرعين. تحدد المدة الدقيقة من طرف مركز نقل الدم في ولايتك.</item>
+        <item>من تبويب «نشر»: اختر فصيلة الدم والكمية والمكان ودرجة الاستعجال، ثم انشر الطلب.</item>
+        <item>في ملفك الشخصي، فعّل خيار «التوفر» لتظهر في البحث عن المتبرعين.</item>
+        <item>نعم. يمكنك إخفاء رقمك من الإعدادات. أنت وحدك من يمكنه تعديل معلوماتك.</item>
+    </string-array>
+    <string-array name="info_t">
+        <item>شروط التبرع</item>
+        <item>من يمكنه التبرع؟</item>
+        <item>موانع التبرع</item>
+        <item>مدة التبرع</item>
+        <item>بعد التبرع</item>
+        <item>فوائد التبرع</item>
+        <item>مهم</item>
+    </string-array>
+    <string-array name="info_a">
+        <item>• أن يتراوح العمر بين 18 و65 سنة.\n• ألا يقل الوزن عن 50 كلغ.\n• أن تكون بصحة جيدة يوم التبرع.\n• الحضور ببطاقة هوية.\n• تناول الطعام والشراب بشكل عادي قبل التبرع.</item>
+        <item>كل شخص بالغ بصحة جيدة، دون حمّى أو إرهاق شديد، ويستوفي الشروط أعلاه. تؤكد مقابلة مع طبيب المركز أهليتك قبل كل تبرع.</item>
+        <item>مؤقتة: الحمّى أو العدوى، علاج بالمضادات الحيوية جارٍ، الحمل والرضاعة، عملية جراحية، وشم أو ثقب حديث.\n\nدائمة: بعض الأمراض، خاصة المعدية أو المزمنة الخطيرة. في جميع الحالات، القرار لطبيب مركز نقل الدم.</item>
+        <item>يستغرق سحب الدم حوالي 10 دقائق. ومع الاستقبال والمقابلة الطبية والراحة بعد التبرع، احسب ساعة تقريبًا في المجموع.</item>
+        <item>• استرح من 10 إلى 15 دقيقة وتناول الوجبة الخفيفة المقدَّمة.\n• اشرب مزيدًا من الماء خلال اليوم.\n• تجنّب المجهود البدني الشديد حتى اليوم التالي.\n• إذا شعرت بتعب، استلقِ وأخبر الطاقم.</item>
+        <item>يمكن لتبرع واحد أن يساعد عدة مرضى (حوادث، عمليات جراحية، أمراض الدم، الولادات). ويصاحبه فحص سريع (الضغط، الهيموغلوبين)، وهو قبل كل شيء عمل تضامني.</item>
+        <item>هذه المعلومات عامة. القواعد الدقيقة (السن، المدة بين تبرعين...) يحددها مركز نقل الدم في ولايتك.</item>
+    </string-array>
+</resources>

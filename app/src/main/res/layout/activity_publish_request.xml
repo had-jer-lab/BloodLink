@@ -29,7 +29,7 @@
                 android:layout_width="44dp"
                 android:layout_height="44dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Retour"
+                android:contentDescription="@string/back"
                 android:padding="10dp"
                 android:src="@drawable/ic_pub_back" />
 
@@ -37,7 +37,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
-                android:text="Publier une demande"
+                android:text="@string/publish_title"
                 android:textColor="@color/pub_text"
                 android:textSize="18sp"
                 android:textStyle="bold" />
@@ -50,7 +50,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            android:hint="Groupe sanguin recherché *"
+            android:hint="@string/pub_group_hint"
             app:boxCornerRadiusBottomEnd="14dp"
             app:boxCornerRadiusBottomStart="14dp"
             app:boxCornerRadiusTopEnd="14dp"
@@ -74,7 +74,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            android:hint="Hôpital / établissement *"
+            android:hint="@string/pub_hospital_hint"
             app:boxCornerRadiusBottomEnd="14dp"
             app:boxCornerRadiusBottomStart="14dp"
             app:boxCornerRadiusTopEnd="14dp"
@@ -99,7 +99,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            android:hint="Quantité (en poches) *"
+            android:hint="@string/pub_quantity_hint"
             app:boxCornerRadiusBottomEnd="14dp"
             app:boxCornerRadiusBottomStart="14dp"
             app:boxCornerRadiusTopEnd="14dp"
@@ -126,7 +126,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            android:hint="Lieu *"
+            android:hint="@string/pub_place_hint"
             app:boxCornerRadiusBottomEnd="14dp"
             app:boxCornerRadiusBottomStart="14dp"
             app:boxCornerRadiusTopEnd="14dp"
@@ -148,7 +148,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            android:hint="Besoin avant le *"
+            android:hint="@string/pub_deadline_hint"
             app:boxCornerRadiusBottomEnd="14dp"
             app:boxCornerRadiusBottomStart="14dp"
             app:boxCornerRadiusTopEnd="14dp"
@@ -178,7 +178,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            android:hint="Téléphone de contact *"
+            android:hint="@string/pub_phone_hint"
             app:boxCornerRadiusBottomEnd="14dp"
             app:boxCornerRadiusBottomStart="14dp"
             app:boxCornerRadiusTopEnd="14dp"
@@ -206,7 +206,7 @@
             android:layout_marginBottom="16dp"
             android:background="@color/pub_bg_soft"
             android:padding="12dp"
-            android:text="Votre numéro est masqué (Paramètres > Afficher mon numéro). Les donneurs vous contacteront par l'application."
+            android:text="@string/pub_phone_hidden"
             android:textColor="@color/pub_muted"
             android:textSize="13sp"
             android:visibility="gone" />
@@ -216,7 +216,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="6dp"
-            android:text="Degré d'urgence"
+            android:text="@string/pub_urgency"
             android:textColor="@color/pub_text"
             android:textSize="13sp"
             android:textStyle="bold" />
@@ -234,7 +234,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checkable="true"
-                android:text="Normal"
+                android:text="@string/urgency_normal"
                 android:textStyle="bold" />
 
             <com.google.android.material.chip.Chip
@@ -243,7 +243,7 @@
                 android:layout_height="wrap_content"
                 android:checkable="true"
                 android:checked="true"
-                android:text="Urgent"
+                android:text="@string/urgency_urgent"
                 android:textStyle="bold" />
 
             <com.google.android.material.chip.Chip
@@ -251,7 +251,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checkable="true"
-                android:text="Très urgent"
+                android:text="@string/urgency_very_urgent"
                 android:textStyle="bold" />
         </com.google.android.material.chip.ChipGroup>
 
@@ -262,7 +262,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            android:hint="Message (optionnel)"
+            android:hint="@string/pub_message_hint"
             app:boxCornerRadiusBottomEnd="14dp"
             app:boxCornerRadiusBottomStart="14dp"
             app:boxCornerRadiusTopEnd="14dp"
@@ -286,7 +286,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Ordonnance médicale (optionnel)"
+            android:text="@string/pub_rx_title"
             android:textColor="@color/pub_text"
             android:textSize="13sp"
             android:textStyle="bold" />
@@ -296,7 +296,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:layout_marginBottom="8dp"
-            android:text="Une photo de l'ordonnance aide les donneurs à vérifier la demande. Elle n'est visible que par les utilisateurs connectés."
+            android:text="@string/pub_rx_help"
             android:textColor="@color/pub_muted"
             android:textSize="12sp" />
 
@@ -322,7 +322,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Ajouter une photo de l'ordonnance"
+                android:text="@string/pub_rx_add"
                 android:textColor="@color/pub_red"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -342,7 +342,7 @@
                 android:layout_height="wrap_content"
                 android:adjustViewBounds="true"
                 android:background="@color/pub_bg_soft"
-                android:contentDescription="Photo de l'ordonnance"
+                android:contentDescription="@string/pub_rx_photo"
                 android:maxHeight="260dp"
                 android:scaleType="fitCenter" />
 
@@ -358,7 +358,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:padding="8dp"
-                    android:text="Changer la photo"
+                    android:text="@string/change_photo"
                     android:textColor="@color/pub_red"
                     android:textStyle="bold" />
 
@@ -367,7 +367,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:padding="8dp"
-                    android:text="Retirer"
+                    android:text="@string/remove"
                     android:textColor="@color/pub_muted"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -376,8 +376,10 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnPublish"
             android:layout_width="match_parent"
-            android:layout_height="58dp"
-            android:text="Publier la demande"
+            android:layout_height="56dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="@string/pub_submit"
             android:textAllCaps="false"
             android:textSize="16sp"
             android:textStyle="bold"
